@@ -112,10 +112,14 @@
           바인이의 겨울방학 숙제 미션 ❄️
         </h1>
         <p class="text-sm sm:text-base text-slate-500 mt-1 font-medium">
-          2026.12.19 (토) ~ 2027.01.17 (일) · 총 30일 프로젝트
+          2026.12.19 (토) ~ 2027.01.17 (일) · 숙제 제출일: 2027.01.18 (월)
         </p>
       </div>
       <div class="flex items-center gap-2 self-start sm:self-center">
+        <span id="dday-badge" class="px-3.5 py-2.5 rounded-2xl bg-rose-50 text-rose-600 font-extrabold text-sm border border-rose-200/70 flex items-center gap-1.5">
+          <span>🎒</span>
+          <span>개학 D-31</span>
+        </span>
         <button id="btn-jump-today" type="button" class="px-4 py-2.5 rounded-2xl bg-sky-50 hover:bg-sky-100 text-sky-700 font-semibold text-sm transition border border-sky-200/70 flex items-center gap-1.5">
           <span>📅</span>
           <span>오늘 날짜로</span>
@@ -161,31 +165,31 @@
       <!-- Card 2: Math 2A Conquest Gauge -->
       <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 flex flex-col justify-between sm:col-span-2 lg:col-span-1">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Math 2A 정복 게이지</span>
-          <span id="math-pages-label" class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">0 / 32쪽</span>
-        </div>
-        <div class="w-full h-2 bg-slate-100 rounded-full mt-2 overflow-hidden">
-          <div id="math-progress-bar" class="h-full bg-gradient-to-r from-indigo-400 to-violet-500 rounded-full transition-all duration-300" style="width: 0%"></div>
-        </div>
-        <div id="math-pills-container" class="grid grid-cols-4 gap-1.5 mt-3">
-          <!-- 8 pills injected by JS -->
-        </div>
-      </div>
-
-      <!-- Card 3: This Week's Speech Meet -->
+      <!-- Card 3: Korean Weekly Works Gauge (Book Report & Picture Diary) -->
       <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 flex flex-col justify-between">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">이번 주 Speech Meet</span>
-          <span id="speech-week-badge" class="text-xs font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full">1주차</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">국어 주간 작품</span>
+          <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">총 4주차</span>
         </div>
-        <div class="mt-3">
-          <div class="flex items-baseline gap-2">
-            <span id="speech-summary-count" class="text-3xl font-extrabold text-slate-900">0</span>
-            <span class="text-sm font-medium text-slate-500">/ 2회 연습</span>
+        <div class="mt-3 space-y-2.5">
+          <div>
+            <div class="flex items-center justify-between text-xs font-bold mb-1">
+              <span class="text-slate-600">📝 독후감상문</span>
+              <span id="kr-bookreport-count" class="text-emerald-600">0 / 4편</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div id="kr-bookreport-bar" class="h-full bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
           </div>
-          <p id="speech-summary-status" class="text-xs text-slate-500 mt-2 font-medium">
-            2월 대회를 위해 주 2회 연습해요 🎤
-          </p>
+          <div>
+            <div class="flex items-center justify-between text-xs font-bold mb-1">
+              <span class="text-slate-600">🎨 그림일기</span>
+              <span id="kr-diary-count" class="text-amber-600">0 / 4편</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div id="kr-diary-bar" class="h-full bg-gradient-to-r from-amber-400 to-orange-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -271,72 +275,72 @@
             </div>
 
             <!-- One-tap Mode Toggle Button -->
-            <button id="btn-toggle-mode" type="button" class="self-start sm:self-center px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold border transition flex items-center gap-1.5 shadow-sm">
-              <!-- Text injected by JS -->
-            </button>
-          </div>
-
-          <!-- Daily Progress Bar -->
-          <div class="w-full h-3 bg-slate-100 rounded-full mt-4 overflow-hidden">
-            <div id="daily-progress-bar" class="h-full rounded-full transition-all duration-300 bg-sky-500" style="width: 0%"></div>
-          </div>
-
-          <!-- Completion Celebration Banner -->
-          <div id="completion-banner" class="hidden mt-4 p-4 rounded-2xl bg-gradient-to-r from-amber-50 via-yellow-50 to-amber-50 border border-amber-200 flex items-center justify-between gap-3 animate-pop">
-            <div class="flex items-center gap-3">
-              <span class="text-2xl sm:text-3xl">🎉</span>
-              <div>
-                <p class="font-extrabold text-amber-900 text-sm sm:text-base">오늘 미션 올클리어! 바인이 최고! 🎉</p>
-                <p class="text-xs text-amber-700 font-medium">멋지게 해냈어요! 이제 신나게 쉬어볼까요?</p>
-              </div>
-            </div>
-            <span class="text-2xl">⭐</span>
-          </div>
-
-          <!-- Mission List Container -->
-          <div id="missions-container" class="mt-5 space-y-5">
-            <!-- Missions injected by JS -->
-          </div>
-        </section>
-
-        <!-- 5. Weekly Speech Meet Card -->
-        <section aria-label="이번 주 Speech Meet 미션" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-rose-100/80">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <!-- 5. Weekly Missions Card (Speech Meet + Korean Book Report & Picture Diary) -->
+        <section aria-label="이번 주 주간 미션" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-rose-100/80 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <span id="speech-card-week-label" class="inline-block px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-600 text-xs font-bold mb-1">
                 1주차 주간 미션 (12/19 ~ 12/26)
               </span>
               <h3 class="text-lg font-extrabold text-slate-900">
-                🎤 이번 주 Speech Meet 연습
+                🌟 이번 주 주간 미션 (Speech Meet · 국어 작품)
               </h3>
               <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-                주 2회 이상 · 2월 대회 대비 큰 목소리와 아이컨택 연습!
+                선택한 날짜가 속한 주차의 미션을 체크해 보세요!
               </p>
             </div>
           </div>
 
-          <!-- Two Large Practice Toggle Buttons -->
-          <div class="grid grid-cols-2 gap-3">
-            <button id="btn-speech-1" type="button" class="mission-card p-4 rounded-2xl border-2 text-left flex items-center justify-between gap-2">
-              <div>
-                <div class="text-xs font-bold opacity-70">WEEKLY MISSION 1</div>
-                <div class="text-sm sm:text-base font-extrabold mt-0.5">1회차 연습 완료</div>
-              </div>
-              <span id="icon-speech-1" class="text-2xl">⬜</span>
-            </button>
+          <!-- Weekly Speech Meet (2x/week) -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-extrabold text-slate-700">🎤 Speech Meet 연습 (주 2회 이상)</h4>
+              <span id="speech-summary-status" class="text-xs font-bold text-rose-500">0 / 2회 완료</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <button id="btn-speech-1" type="button" class="mission-card p-4 rounded-2xl border-2 text-left flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold opacity-70">SPEECH ★ 1</div>
+                  <div class="text-sm sm:text-base font-extrabold mt-0.5">1회차 연습 완료</div>
+                </div>
+                <span id="icon-speech-1" class="text-2xl">⬜</span>
+              </button>
 
-            <button id="btn-speech-2" type="button" class="mission-card p-4 rounded-2xl border-2 text-left flex items-center justify-between gap-2">
-              <div>
-                <div class="text-xs font-bold opacity-70">WEEKLY MISSION 2</div>
-                <div class="text-sm sm:text-base font-extrabold mt-0.5">2회차 연습 완료</div>
-              </div>
-              <span id="icon-speech-2" class="text-2xl">⬜</span>
-            </button>
+              <button id="btn-speech-2" type="button" class="mission-card p-4 rounded-2xl border-2 text-left flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold opacity-70">SPEECH ★ 2</div>
+                  <div class="text-sm sm:text-base font-extrabold mt-0.5">2회차 연습 완료</div>
+                </div>
+                <span id="icon-speech-2" class="text-2xl">⬜</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Weekly Korean Works (Book Report 1x/week & Picture Diary 1x/week) -->
+          <div class="space-y-2.5 pt-4 border-t border-slate-100">
+            <h4 class="text-sm font-extrabold text-slate-700">🇰🇷 국어 주간 작품 (주 1회 · 총 4편)</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button id="btn-kr-bookreport" type="button" class="mission-card p-4 rounded-2xl border-2 text-left flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold opacity-70">📝 독후감상문 (주 1회)</div>
+                  <div class="text-sm sm:text-base font-extrabold mt-0.5">인상 깊었던 책 감상문</div>
+                </div>
+                <span id="icon-kr-bookreport" class="text-2xl">⬜</span>
+              </button>
+
+              <button id="btn-kr-diary" type="button" class="mission-card p-4 rounded-2xl border-2 text-left flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold opacity-70">🎨 그림일기 (주 1회)</div>
+                  <div class="text-sm sm:text-base font-extrabold mt-0.5">기억에 남는 일 그림일기</div>
+                </div>
+                <span id="icon-kr-diary" class="text-2xl">⬜</span>
+              </button>
+            </div>
           </div>
 
           <!-- Self-Evaluation Badges -->
-          <div class="mt-4 pt-4 border-t border-slate-100">
-            <p class="text-xs font-bold text-slate-400 mb-2.5">오늘의 자가 평가 (잘한 것을 눌러보세요!)</p>
+          <div class="pt-4 border-t border-slate-100">
+            <p class="text-xs font-bold text-slate-400 mb-2.5">Speech Meet 자가 평가 (잘한 것을 눌러보세요!)</p>
             <div class="flex flex-wrap gap-2">
               <button type="button" data-eval="voice" class="speech-eval-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border transition">
                 큰 목소리 🔊
@@ -805,6 +809,14 @@
             { label: '단어장 열기', url: 'https://docs.google.com/document/d/1YVD4VaCCxaAE06_1hcAth9CLx1Wgdq9lxv8Z6z2_gmI/edit?tab=t.0' }
           ]
         },
+        korean_activity: {
+          id: 'korean_activity',
+          group: 'brain',
+          title: '국어활동 <국어활동 2-1>',
+          desc: '주차별 학습 계획에 따라 매일 정해진 분량 스스로 풀기',
+          icon: '✏️',
+          links: []
+        },
         bible: {
           id: 'bible',
           group: 'routine',
@@ -831,6 +843,14 @@
           icon: '🎧',
           links: []
         },
+        korean_reading: {
+          id: 'korean_reading',
+          group: 'routine',
+          title: '국어 독서 (30분 + Narration)',
+          desc: '매일 30분 책 읽기 + 독서 기록표(Reading Challenge) 작성 + 내 말로 이야기하기',
+          icon: '🇰🇷',
+          links: []
+        },
         pe: {
           id: 'pe',
           group: 'routine',
@@ -839,36 +859,20 @@
           icon: '🏃‍♀️',
           hasJumpRopeInput: true,
           links: []
+        },
+        happy_break: {
+          id: 'happy_break',
+          group: 'bonus',
+          title: '건강하고 행복한 겨울방학 보내기',
+          desc: '맛있는 음식 먹고 신나게 뛰어놀며 가족·친구와 즐거운 추억 만들기!',
+          icon: '☃️',
+          links: []
         }
       };
 
-      const FULL_MODE_REQUIRED = ['math', 'writing', 'spelling', 'bible', 'reading', 'raz', 'pe'];
-      const LIGHT_MODE_REQUIRED = ['reading', 'raz', 'pe'];
-      const LIGHT_MODE_BONUS = ['bible', 'math', 'writing', 'spelling'];
-
-      // Generate 30 Date Objects
-      const ALL_DATES = [];
-      for (let i = 0; i < TOTAL_DAYS; i++) {
-        const d = new Date(START_DATE.getFullYear(), START_DATE.getMonth(), START_DATE.getDate() + i);
-        const yyyy = d.getFullYear();
-        const mm = String(d.getMonth() + 1).padStart(2, '0');
-        const dd = String(d.getDate()).padStart(2, '0');
-        const key = `${yyyy}-${mm}-${dd}`;
-        const dayOfWeek = d.getDay(); // 0=Sun, 6=Sat
-        const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
-
-        // Assign week 1..4 (or 5) cleanly:
-        // Dec 19-26 -> Week 1, Dec 27-Jan 2 -> Week 2, Jan 3-Jan 9 -> Week 3, Jan 10-Jan 17 -> Week 4
-        let weekNum = 1;
-        if (i >= 8 && i <= 14) weekNum = 2;
-        else if (i >= 15 && i <= 21) weekNum = 3;
-        else if (i >= 22) weekNum = 4;
-
-        ALL_DATES.push({
-          key,
-          date: d,
-          year: yyyy,
-          month: d.getMonth() + 1,
+      const FULL_MODE_REQUIRED = ['math', 'writing', 'spelling', 'korean_activity', 'bible', 'reading', 'raz', 'korean_reading', 'pe'];
+      const LIGHT_MODE_REQUIRED = ['reading', 'raz', 'korean_reading', 'pe', 'happy_break'];
+      const LIGHT_MODE_BONUS = ['bible', 'math', 'writing', 'spelling', 'korean_activity'];
           day: d.getDate(),
           dayOfWeek,
           dayName: DAY_NAMES[dayOfWeek],
@@ -949,6 +953,8 @@
           state.speechWeeks[weekNum] = {
             s1: false,
             s2: false,
+            bookReport: false,
+            pictureDiary: false,
             evals: { voice: false, eye: false, confidence: false }
           };
         }
@@ -1054,6 +1060,14 @@
       }
 
       function renderDashboard() {
+        // 0. 개학/숙제 제출일 (2027-01-18) D-Day 계산
+        const now = new Date();
+        const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const dueMidnight = new Date(2027, 0, 18); // 2027-01-18
+        const diffDays = Math.ceil((dueMidnight - todayMidnight) / (1000 * 60 * 60 * 24));
+        const ddayText = diffDays > 0 ? `개학 D-${diffDays}` : diffDays === 0 ? '개학 D-Day!' : `개학 D+${Math.abs(diffDays)}`;
+        document.getElementById('dday-badge').innerHTML = `<span>🎒</span><span>${ddayText}</span>`;
+
         // 1. Overall progress & Streak
         let completedDays = 0;
         let currentStreak = 0;
@@ -1108,18 +1122,18 @@
         document.getElementById('math-pages-label').textContent = `${pagesDone} / 32쪽`;
         document.getElementById('math-progress-bar').style.width = `${(pagesDone / 32) * 100}%`;
 
-        // 3. This Week's Speech Meet Summary
-        const selectedDateObj = ALL_DATES.find(d => d.key === selectedDateKey);
-        const wNum = selectedDateObj.weekNum;
-        const speechState = getSpeechWeekState(wNum);
-        const speechCount = (speechState.s1 ? 1 : 0) + (speechState.s2 ? 1 : 0);
-
-        document.getElementById('speech-week-badge').textContent = `${wNum}주차`;
-        document.getElementById('speech-summary-count').textContent = speechCount;
-        document.getElementById('speech-summary-status').textContent =
-          speechCount >= 2
-            ? '이번 주 연습 목표 달성! 최고예요! 🌟'
-            : '2월 대회를 위해 주 2회 연습해요 🎤';
+        // 3. Korean Weekly Works Gauge (Book Report 0/4 & Picture Diary 0/4)
+        let bookReportTotal = 0;
+        let diaryTotal = 0;
+        for (let w = 1; w <= 4; w++) {
+          const ws = getSpeechWeekState(w);
+          if (ws.bookReport) bookReportTotal++;
+          if (ws.pictureDiary) diaryTotal++;
+        }
+        document.getElementById('kr-bookreport-count').textContent = `${bookReportTotal} / 4편`;
+        document.getElementById('kr-bookreport-bar').style.width = `${(bookReportTotal / 4) * 100}%`;
+        document.getElementById('kr-diary-count').textContent = `${diaryTotal} / 4편`;
+        document.getElementById('kr-diary-bar').style.width = `${(diaryTotal / 4) * 100}%`;
 
         // 4. Jump Rope Best Record
         let bestCount = 0;
@@ -1266,21 +1280,21 @@
 
         if (mode === 'full') {
           // Group 1: Brain Quest
-          container.appendChild(createMissionSection('🧠 두뇌 퀘스트', ['math', 'writing', 'spelling'], d));
+          container.appendChild(createMissionSection('🧠 두뇌 퀘스트', ['math', 'writing', 'spelling', 'korean_activity'], d));
           // Group 2: Routine & Body Quest
-          container.appendChild(createMissionSection('🌱 루틴 & 몸풀기 퀘스트', ['bible', 'reading', 'raz', 'pe'], d));
+          container.appendChild(createMissionSection('🌱 루틴 & 몸풀기 퀘스트', ['bible', 'reading', 'raz', 'korean_reading', 'pe'], d));
+          // Group 3: Happy Winter Break Bonus
+          const happySection = document.createElement('div');
+          happySection.className = 'space-y-2.5 pt-2 border-t border-slate-100';
+          const happyHeading = document.createElement('h3');
+          happyHeading.className = 'text-sm font-extrabold text-amber-600 px-1';
+          happyHeading.textContent = '✨ 보너스 미션';
+          happySection.appendChild(happyHeading);
+          happySection.appendChild(createMissionItem(MISSIONS.happy_break, d, true));
+          container.appendChild(happySection);
         } else {
-          // Light Mode: 3 Required
-          container.appendChild(createMissionSection('🌿 가벼운 주말 루틴 (필수 3가지)', LIGHT_MODE_REQUIRED, d));
-
-          // Collapsible Bonus Section
-          const bonusWrapper = document.createElement('div');
-          bonusWrapper.className = 'pt-2 border-t border-slate-100';
-
-          const bonusToggle = document.createElement('button');
-          bonusToggle.type = 'button';
-          bonusToggle.className = 'w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-amber-50/70 hover:bg-amber-100/70 border border-amber-200/70 text-amber-900 font-bold text-sm transition';
-          bonusToggle.innerHTML = `
+          // Light Mode: 5 Required
+          container.appendChild(createMissionSection('🌿 가벼운 주말 루틴 (필수 5가지)', LIGHT_MODE_REQUIRED, d));
             <span class="flex items-center gap-2">
               <span>✨</span>
               <span>보너스 미션 (원할 때만 해요!)</span>
@@ -1464,7 +1478,11 @@
 
         document.getElementById('speech-card-week-label').textContent = `${meta.label} 주간 미션 (${meta.range})`;
 
-        // Toggle Buttons 1 & 2
+        const speechCount = (speechState.s1 ? 1 : 0) + (speechState.s2 ? 1 : 0);
+        document.getElementById('speech-summary-status').textContent =
+          speechCount >= 2 ? '🎉 주 2회 목표 달성!' : `${speechCount} / 2회 완료`;
+
+        // Toggle Buttons 1 & 2 (Speech Meet)
         [1, 2].forEach(idx => {
           const key = `s${idx}`;
           const active = Boolean(speechState[key]);
@@ -1479,6 +1497,27 @@
             icon.textContent = '⬜';
           }
         });
+
+        // Weekly Korean Book Report & Picture Diary
+        const brBtn = document.getElementById('btn-kr-bookreport');
+        const brIcon = document.getElementById('icon-kr-bookreport');
+        if (speechState.bookReport) {
+          brBtn.className = 'mission-card p-4 rounded-2xl border-2 border-emerald-400 bg-emerald-50 text-emerald-900 text-left flex items-center justify-between gap-2 shadow-xs';
+          brIcon.textContent = '✅';
+        } else {
+          brBtn.className = 'mission-card p-4 rounded-2xl border-2 border-slate-100 bg-slate-50/70 text-slate-600 hover:border-emerald-200 text-left flex items-center justify-between gap-2';
+          brIcon.textContent = '⬜';
+        }
+
+        const diaryBtn = document.getElementById('btn-kr-diary');
+        const diaryIcon = document.getElementById('icon-kr-diary');
+        if (speechState.pictureDiary) {
+          diaryBtn.className = 'mission-card p-4 rounded-2xl border-2 border-amber-400 bg-amber-50 text-amber-900 text-left flex items-center justify-between gap-2 shadow-xs';
+          diaryIcon.textContent = '✅';
+        } else {
+          diaryBtn.className = 'mission-card p-4 rounded-2xl border-2 border-slate-100 bg-slate-50/70 text-slate-600 hover:border-amber-200 text-left flex items-center justify-between gap-2';
+          diaryIcon.textContent = '⬜';
+        }
 
         // Self-evaluation badges
         document.querySelectorAll('.speech-eval-btn').forEach(btn => {
@@ -1527,6 +1566,27 @@
             launchConfetti();
           }
         });
+      });
+
+      // Weekly Korean Book Report & Picture Diary Buttons
+      document.getElementById('btn-kr-bookreport').addEventListener('click', () => {
+        const d = ALL_DATES.find(item => item.key === selectedDateKey);
+        const ws = getSpeechWeekState(d.weekNum);
+        ws.bookReport = !ws.bookReport;
+        saveState();
+        renderDashboard();
+        renderSpeechMeetCard();
+        if (ws.bookReport) launchConfetti();
+      });
+
+      document.getElementById('btn-kr-diary').addEventListener('click', () => {
+        const d = ALL_DATES.find(item => item.key === selectedDateKey);
+        const ws = getSpeechWeekState(d.weekNum);
+        ws.pictureDiary = !ws.pictureDiary;
+        saveState();
+        renderDashboard();
+        renderSpeechMeetCard();
+        if (ws.pictureDiary) launchConfetti();
       });
 
       // Speech Meet Self-Evaluation Badges
