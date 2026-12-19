@@ -4,372 +4,514 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>바인이의 겨울방학 숙제 미션 (2026–2027)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #f6f7fb;
-      --card: #ffffff;
-      --ink: #172033;
-      --muted: #5c6880;
-      --line: #e2e8f0;
-      --primary: #2563eb;
-      --primary-soft: #eff6ff;
-      --ok: #16a34a;
-      --ok-soft: #f0fdf4;
-      --warn: #d97706;
-      --warn-soft: #fffbeb;
-      --radius: 16px;
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.5;
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 45%, #f1f5f9 100%);
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
     }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 18px 16px 64px; }
-    header {
-      background: linear-gradient(135deg, #1e3a8a, #2563eb 60%, #0ea5e9);
-      color: #fff;
-      border-radius: 22px;
-      padding: 20px 22px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.18);
-    }
-    header h1 { margin: 0; font-size: 1.45rem; }
-    header p { margin: 4px 0 0; opacity: 0.92; font-size: 0.92rem; }
-    .dday-badge {
-      background: rgba(255,255,255,0.18);
-      border: 1px solid rgba(255,255,255,0.35);
-      padding: 10px 14px;
-      border-radius: 14px;
-      text-align: right;
-      min-width: 150px;
-    }
-    .dday-badge strong { display: block; font-size: 1.25rem; }
-    .nav-tabs { display: flex; gap: 8px; margin: 16px 0; flex-wrap: wrap; }
-    .tab-btn {
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
-    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .grid-stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .stat-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-    }
-    .stat-label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
-    .stat-value { font-size: 1.35rem; font-weight: 800; margin-top: 2px; }
-    .bar { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 8px; }
-    .bar > i { display: block; height: 100%; background: var(--primary); width: 0%; transition: width 0.25s; }
-    .panel { display: none; }
-    .panel.active { display: block; }
-    .toolbar {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-    .btn {
-      border: 1px solid var(--line);
-      background: #fff;
-      color: var(--ink);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-    .btn:hover { background: #f8fafc; }
-    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .btn.ok { background: var(--ok); color: #fff; border-color: var(--ok); }
-    .btn.warn { background: var(--warn-soft); color: #92400e; border-color: #fde68a; }
-    .section-title { font-size: 1.05rem; font-weight: 800; margin: 18px 0 10px; }
-    .mission-list { display: grid; gap: 10px; }
-    .mission-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      justify-content: space-between;
-    }
-    .mission-card.done { background: var(--ok-soft); border-color: #86efac; }
-    .mission-left { display: flex; gap: 12px; align-items: flex-start; flex: 1; }
-    .check-box {
-      width: 28px;
-      height: 28px;
-      min-width: 28px;
-      border-radius: 8px;
-      border: 2px solid #94a3b8;
-      background: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      cursor: pointer;
-      margin-top: 2px;
-    }
-    .mission-card.done .check-box { background: var(--ok); border-color: var(--ok); color: #fff; }
-    .mission-meta { font-size: 0.78rem; font-weight: 700; color: var(--primary); }
-    .mission-title { font-size: 1rem; font-weight: 800; margin: 2px 0; }
-    .mission-desc { font-size: 0.88rem; color: var(--muted); }
-    .mission-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .weekly-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-    .weekly-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-    }
-    .weekly-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 0;
-      border-top: 1px dashed var(--line);
-      font-size: 0.92rem;
-    }
-    .weekly-item:first-of-type { border-top: none; }
-    .jump-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
-    .day-pill {
-      border: 1px solid var(--line);
-      background: #fff;
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .day-pill.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
-    .day-pill.weekend { border-style: dashed; }
-    .stage-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
-      gap: 10px;
-      margin: 12px 0 18px;
-    }
-    .stage-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
-      cursor: pointer;
-    }
-    .stage-card.active { border-color: var(--primary); background: var(--primary-soft); }
-    .game-box {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-top: 12px;
-    }
-    .tiles { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-    .tile {
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      font-weight: 800;
-      font-size: 1.05rem;
-      cursor: pointer;
-    }
-    .word-input {
-      width: 100%;
-      max-width: 360px;
-      padding: 12px 14px;
-      font-size: 1.15rem;
-      border-radius: 12px;
-      border: 2px solid #cbd5e1;
-      margin-right: 8px;
-    }
-    .feedback { margin-top: 10px; font-weight: 800; min-height: 24px; }
-    .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
-    .hub-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .hub-card a { display: inline-block; margin-top: auto; color: var(--primary); font-weight: 700; text-decoration: none; }
-    .pe-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
-    .pe-row input { width: 110px; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 8px; }
-    .toast {
+
+    /* Confetti canvas: strictly pointer-events: none so it NEVER blocks clicks */
+    #confetti-canvas {
       position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      display: none;
-      z-index: 999;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
     }
-    .toast.show { display: block; }
+
+    /* Floating reward animation (+1 ⭐ / +2 ⭐ / +1 💖) */
+    .float-reward {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      font-weight: 900;
+      font-size: 1.25rem;
+      text-shadow: 0 2px 8px rgba(255, 255, 255, 0.9);
+      animation: floatUpFade 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatUpFade {
+      0% { opacity: 0; transform: translate(-50%, 0) scale(0.7); }
+      20% { opacity: 1; transform: translate(-50%, -18px) scale(1.15); }
+      100% { opacity: 0; transform: translate(-50%, -68px) scale(0.95); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(-6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.3s ease forwards;
+    }
+
+    /* Hide scrollbar for horizontal date strip */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Toast notification */
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 9990;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
-<body>
-  <div class="wrap">
-    <header>
+<body class="text-slate-800 antialiased selection:bg-sky-200">
+  <!-- Non-blocking Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Main Wrapper -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-5">
+
+    <!-- 1. HEADER -->
+    <header class="bg-gradient-to-r from-blue-700 via-sky-600 to-cyan-500 text-white rounded-3xl p-5 sm:p-7 shadow-lg shadow-sky-200/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
-        <h1>바인이의 겨울방학 숙제 미션</h1>
-        <p>GS2 (SICA) · 2026.12.19 ~ 2027.01.17 · 평일 집중 / 주말 쉬어가기</p>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-bold backdrop-blur-xs mb-2">
+          <span>❄️</span>
+          <span>GS2 (SICA) 겨울방학 챌린지</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-black tracking-tight">바인이의 겨울방학 숙제 미션</h1>
+        <p class="text-sky-100 text-sm sm:text-base font-medium mt-1">
+          2026.12.19 (토) ~ 2027.01.17 (일) · 평일 집중 / 주말 쉬어가기
+        </p>
       </div>
-      <div class="dday-badge">
-        <span style="font-size:0.8rem;">개학·숙제 제출 (1/18)</span>
-        <strong id="ddayText">D-0</strong>
+      <div class="bg-white/15 border border-white/30 rounded-2xl px-4 py-3 text-left sm:text-right self-start sm:self-center min-w-[165px]">
+        <div class="text-xs font-semibold text-sky-100">🎒 개학·숙제 제출 (1/18)</div>
+        <div id="dday-text" class="text-2xl font-black tracking-tight mt-0.5">D-0</div>
       </div>
     </header>
 
-    <div class="nav-tabs" role="tablist">
-      <button class="tab-btn active" data-tab="hw">📋 숙제 체크리스트</button>
-      <button class="tab-btn" data-tab="game">🐝 스펠링 비 게임</button>
-      <button class="tab-btn" data-tab="hub">🔗 자료 허브</button>
-    </div>
+    <!-- 2. REWARD & LEVEL BANNER (별 & 하트 모으기) -->
+    <section aria-label="별과 하트 보상 현황" class="bg-gradient-to-br from-amber-50 via-yellow-50/80 to-rose-50/70 rounded-3xl p-5 sm:p-6 border border-amber-200/80 shadow-sm space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <!-- Rank & Level Progress -->
+        <div class="flex-1 space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="rank-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-400 text-amber-950 font-black text-sm shadow-xs">
+              Lv.1 🌱 새싹 탐험가
+            </span>
+            <span id="next-level-text" class="text-xs sm:text-sm font-bold text-amber-800">
+              다음 레벨까지 ⭐ 15개 남았어요!
+            </span>
+          </div>
+          <div class="w-full h-3 bg-white/90 rounded-full overflow-hidden border border-amber-200/70">
+            <div id="level-progress-bar" class="h-full bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p class="text-xs text-slate-600 font-medium">
+            일일 숙제 <b>+1⭐</b> · 주간 미션 <b>+2⭐</b> · 게임/구두 통과 <b>+3⭐</b> · 하루 올클리어 <b>+1💖</b>
+          </p>
+        </div>
 
-    <div class="grid-stats">
-      <div class="stat-card">
-        <div class="stat-label">오늘 달성률</div>
-        <div class="stat-value" id="todayPct">0%</div>
-        <div class="bar"><i id="todayBar"></i></div>
+        <!-- Star & Heart Counters -->
+        <div class="flex items-center gap-3 self-start md:self-center">
+          <div class="bg-white rounded-2xl px-4 py-3 border border-amber-200 text-center min-w-[96px] shadow-2xs">
+            <div class="text-xs font-bold text-slate-400">모은 별</div>
+            <div class="text-2xl font-black text-amber-500 mt-0.5">⭐ <span id="total-stars">0</span></div>
+          </div>
+          <div class="bg-white rounded-2xl px-4 py-3 border border-rose-200 text-center min-w-[96px] shadow-2xs">
+            <div class="text-xs font-bold text-slate-400">올클리어 하트</div>
+            <div class="text-2xl font-black text-rose-500 mt-0.5">💖 <span id="total-hearts">0</span></div>
+          </div>
+        </div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">Math Tests 2A (32p)</div>
-        <div class="stat-value" id="mathProgress">0 / 8회</div>
-        <div class="bar"><i id="mathBar"></i></div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">국어 독후감상문</div>
-        <div class="stat-value" id="essayCount">0 / 4편</div>
-        <div class="bar"><i id="essayBar"></i></div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">국어 그림일기</div>
-        <div class="stat-value" id="diaryCount">0 / 4편</div>
-        <div class="bar"><i id="diaryBar"></i></div>
-      </div>
-    </div>
 
-    <!-- TAB 1: 숙제 -->
-    <section id="panel-hw" class="panel active">
-      <div class="jump-row" id="dayJumpRow"></div>
+      <!-- Collapsible Treasure Chest Board -->
+      <div class="pt-3 border-t border-amber-200/60">
+        <button type="button" data-action="toggle-chest" class="w-full flex items-center justify-between text-left px-3.5 py-2.5 rounded-2xl bg-white/80 hover:bg-white border border-amber-200/70 transition">
+          <span class="font-extrabold text-sm sm:text-base text-amber-950 flex items-center gap-2">
+            <span>✨</span>
+            <span>바인이의 별·하트 보물함 열어보기</span>
+          </span>
+          <span id="chest-arrow" class="text-xs font-extrabold text-amber-700">펼치기 ▼</span>
+        </button>
 
-      <div class="toolbar">
+        <div id="treasure-chest-body" class="hidden mt-3 bg-white/90 rounded-2xl p-4 border border-amber-100 space-y-4 animate-pop">
+          <div>
+            <div class="flex items-center justify-between text-xs font-extrabold text-slate-600 mb-2">
+              <span>💖 올클리어 하트 컬렉션 (30일 방학 목표)</span>
+              <span id="chest-heart-label" class="text-rose-500">0 / 30개</span>
+            </div>
+            <div id="chest-hearts-grid" class="grid grid-cols-10 sm:grid-cols-15 gap-1.5"></div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between text-xs font-extrabold text-slate-600 mb-2">
+              <span>⭐ 반짝반짝 별 컬렉션 (최대 150별 보드)</span>
+              <span id="chest-star-label" class="text-amber-600">0개 획득</span>
+            </div>
+            <div id="chest-stars-grid" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SUMMARY DASHBOARD STATS -->
+    <section aria-label="요약 대시보드" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-100 shadow-sm">
+        <div class="text-xs font-bold text-slate-400">오늘 달성률</div>
+        <div id="stat-today-pct" class="text-2xl font-black text-sky-600 mt-1">0%</div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full mt-2.5 overflow-hidden">
+          <div id="stat-today-bar" class="h-full bg-gradient-to-r from-sky-400 to-blue-500 rounded-full transition-all duration-300" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-100 shadow-sm">
+        <div class="text-xs font-bold text-slate-400">Math Tests 2A (32쪽)</div>
+        <div id="stat-math" class="text-2xl font-black text-indigo-600 mt-1">0 / 8회</div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full mt-2.5 overflow-hidden">
+          <div id="stat-math-bar" class="h-full bg-gradient-to-r from-indigo-400 to-violet-500 rounded-full transition-all duration-300" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-100 shadow-sm">
+        <div class="text-xs font-bold text-slate-400">국어 독후감상문</div>
+        <div id="stat-essay" class="text-2xl font-black text-emerald-600 mt-1">0 / 4편</div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full mt-2.5 overflow-hidden">
+          <div id="stat-essay-bar" class="h-full bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full transition-all duration-300" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-100 shadow-sm">
+        <div class="text-xs font-bold text-slate-400">국어 그림일기</div>
+        <div id="stat-diary" class="text-2xl font-black text-amber-600 mt-1">0 / 4편</div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full mt-2.5 overflow-hidden">
+          <div id="stat-diary-bar" class="h-full bg-gradient-to-r from-amber-400 to-orange-400 rounded-full transition-all duration-300" style="width:0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MAIN NAVIGATION TABS -->
+    <nav aria-label="메인 탭" class="bg-white p-1.5 rounded-3xl shadow-sm border border-slate-100 grid grid-cols-3 gap-1.5">
+      <button type="button" data-tab="hw" class="tab-btn py-3 px-2 sm:px-4 rounded-2xl font-extrabold text-xs sm:text-base transition flex items-center justify-center gap-1.5 bg-sky-600 text-white shadow-xs">
+        <span>📋</span><span>숙제 체크리스트</span>
+      </button>
+      <button type="button" data-tab="game" class="tab-btn py-3 px-2 sm:px-4 rounded-2xl font-extrabold text-xs sm:text-base transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-amber-50">
+        <span>🐝</span><span>스펠링 비 게임</span>
+      </button>
+      <button type="button" data-tab="hub" class="tab-btn py-3 px-2 sm:px-4 rounded-2xl font-extrabold text-xs sm:text-base transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-indigo-50">
+        <span>🔗</span><span>자료 허브</span>
+      </button>
+    </nav>
+
+    <!-- ==================== TAB 1: 숙제 체크리스트 ==================== -->
+    <section id="panel-hw" class="space-y-5">
+      <!-- Horizontal 30-Day Date Selector -->
+      <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-sm">
+        <div class="flex items-center justify-between mb-2.5 px-1">
+          <span class="text-xs font-extrabold text-slate-500">🗓️ 날짜 선택 (12/19 ~ 1/17 · 💖 = 올클리어)</span>
+          <button type="button" data-action="jump-today" class="text-xs font-extrabold text-sky-600 hover:underline">오늘로 이동</button>
+        </div>
+        <div id="date-strip" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- Mode Switcher Toolbar -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 id="selected-date-title" class="text-lg sm:text-xl font-black text-slate-900">2026년 12월 19일 (토)</h2>
+          <span id="mode-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">🌿 주말 쉬어가기</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-mode="auto" class="mode-btn px-3 py-2 rounded-xl text-xs font-extrabold border transition">자동 모드</button>
+          <button type="button" data-mode="weekday" class="mode-btn px-3 py-2 rounded-xl text-xs font-extrabold border transition">평일 집중</button>
+          <button type="button" data-mode="weekend" class="mode-btn px-3 py-2 rounded-xl text-xs font-extrabold border transition">주말 쉬어가기</button>
+          <button type="button" data-action="reset-day" class="px-3 py-2 rounded-xl text-xs font-extrabold border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100 transition">오늘 초기화</button>
+        </div>
+      </div>
+
+      <!-- 100% Daily All-Clear Celebration Banner -->
+      <div id="all-clear-banner" class="hidden bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 text-white rounded-3xl p-5 shadow-md animate-pop flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <span class="text-4xl">🎉</span>
+          <div>
+            <div class="text-lg sm:text-xl font-black">와우! 오늘의 숙제 올클리어! 💖 +1 하트 획득!</div>
+            <p class="text-xs sm:text-sm text-rose-50 font-medium mt-0.5">바인이 정말 대단해요! 보물함에 반짝이는 하트가 추가되었어요.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Missions List -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-base sm:text-lg font-black text-slate-900">📌 오늘의 미션 (체크할 때마다 ⭐ +1)</h3>
+          <span id="daily-count-label" class="text-xs sm:text-sm font-extrabold text-sky-600">0 / 5 완료</span>
+        </div>
+        <div id="mission-list" class="space-y-3"></div>
+      </div>
+
+      <!-- Weekly Missions Section -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-100 shadow-sm space-y-4">
         <div>
-          <strong id="selectedDateLabel">2026-12-19</strong>
-          <span id="modeBadge" style="margin-left:8px;font-size:0.85rem;color:var(--muted);"></span>
+          <h3 class="text-lg font-black text-slate-900">🌟 주간 미션 (체크할 때마다 ⭐ +2)</h3>
+          <!-- Clear Guide Box -->
+          <div class="mt-3 p-4 rounded-2xl bg-sky-50/70 border border-sky-100 text-xs sm:text-sm text-slate-700 space-y-1.5">
+            <p><b class="text-rose-600">🎤 Speech Meet (주 2회 이상):</b> 2월 대회 대비! 크고 또렷한 목소리로 말하고 눈맞춤(Eye contact)을 하며 연습해요.</p>
+            <p><b class="text-emerald-700">📝 국어 독후감상문 (주 1회 / 총 4편):</b> 한 주 동안 읽은 책 중 가장 인상 깊었던 책을 골라 느낀 점과 생각을 글로 써요.</p>
+            <p><b class="text-amber-700">🎨 국어 그림일기 (주 1회 / 총 4편):</b> 한 주 동안 가장 기억에 남는 일을 기존 그림일기 공책에 이어서 그림과 글로 표현해요.</p>
+          </div>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="btn" data-mode="auto">자동 모드</button>
-          <button class="btn" data-mode="weekday">평일 집중</button>
-          <button class="btn" data-mode="weekend">주말 쉬어가기</button>
-          <button class="btn warn" id="resetDayBtn">오늘 초기화</button>
+        <div id="weekly-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 스펠링 비 300단어 게임 ==================== -->
+    <section id="panel-game" class="hidden space-y-5">
+      <div class="bg-white rounded-3xl p-5 border border-amber-200/80 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-black text-slate-900">🐝 스펠링 비 300단어 게임 센터</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">스테이지 클리어 또는 구두 서바이벌 통과 시 <b>⭐ +3 보너스 별</b> &amp; 오늘 Spelling 자동 체크!</p>
+          </div>
+          <span id="wrong-monster-badge" class="self-start sm:self-center px-3.5 py-1.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 text-xs font-extrabold">
+            👾 오답 몬스터: 0마리
+          </span>
+        </div>
+
+        <!-- Game Mode Buttons -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <button type="button" data-gmode="block" class="gmode-btn py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-extrabold border transition">🧩 블록 조립</button>
+          <button type="button" data-gmode="typing" class="gmode-btn py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-extrabold border transition">⌨️ 실전+보스전</button>
+          <button type="button" data-gmode="timed" class="gmode-btn py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-extrabold border transition">⚡ 60초 타임어택</button>
+          <button type="button" data-gmode="monster" class="gmode-btn py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-extrabold border transition">👾 오답 복습</button>
+          <button type="button" data-gmode="oral" class="gmode-btn py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-extrabold border transition col-span-2 sm:col-span-1">❤️ 3목숨 구두</button>
         </div>
       </div>
 
-      <div class="section-title">오늘의 미션</div>
-      <div class="mission-list" id="missionList"></div>
-
-      <div class="section-title">주간 미션 (Speech Meet · 독후감상문 · 그림일기)</div>
-      <div class="weekly-grid" id="weeklyGrid"></div>
-    </section>
-
-    <!-- TAB 2: 스펠링 비 게임 -->
-    <section id="panel-game" class="panel">
-      <div class="toolbar">
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="btn primary" data-gmode="block">🧩 블록 조립</button>
-          <button class="btn" data-gmode="typing">⌨️ 실전 타이핑 &amp; 보스전</button>
-          <button class="btn" data-gmode="timed">⚡ 60초 함정 타임어택</button>
-          <button class="btn" data-gmode="oral">❤️ 3목숨 구두 서바이벌</button>
-        </div>
-        <div>
-          <strong id="wrongBankCount">오답 몬스터: 0개</strong>
-        </div>
+      <!-- 15-Stage Selector -->
+      <div id="stage-selector-wrap" class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-100 shadow-sm">
+        <div class="text-xs font-extrabold text-slate-500 mb-3">🗺️ 스테이지 선택 (각 20단어 · 총 300단어)</div>
+        <div id="stage-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-2"></div>
       </div>
 
-      <div class="stage-grid" id="stageGrid"></div>
-      <div class="game-box" id="gameStage"></div>
+      <!-- Active Game Arena -->
+      <div id="game-arena" class="bg-white rounded-3xl p-5 sm:p-7 border border-sky-100 shadow-sm"></div>
     </section>
 
-    <!-- TAB 3: 자료 허브 -->
-    <section id="panel-hub" class="panel">
-      <div class="hub-grid">
-        <div class="hub-card">
-          <strong>Bible HW</strong>
-          <span>잠언 읽기 &amp; 묵상, Sound-off 복습</span>
-          <a href="https://docs.google.com/document/d/1TqZWfsOuzD3sjrjdCGjFzeNu7JiOR9BsKzGJv5nkNsw/edit?tab=t.0" target="_blank" rel="noopener">문서 열기 →</a>
+    <!-- ==================== TAB 3: 자료 허브 ==================== -->
+    <section id="panel-hub" class="hidden">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm flex flex-col justify-between gap-3">
+          <div>
+            <div class="text-2xl mb-2">📖</div>
+            <h3 class="font-black text-slate-900">Bible HW (성경)</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">잠언(Proverbs) 읽기 &amp; Reflection 작성, 1학기 Sound-off 복습 자료</p>
+          </div>
+          <a href="https://docs.google.com/document/d/1TqZWfsOuzD3sjrjdCGjFzeNu7JiOR9BsKzGJv5nkNsw/edit?tab=t.0" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center py-2.5 px-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-extrabold text-sm transition">
+            문서 열기 ↗
+          </a>
         </div>
-        <div class="hub-card">
-          <strong>GS2 Spelling Bee Word List</strong>
-          <span>300단어 (Review 200 + High Frequency 100)</span>
-          <a href="https://docs.google.com/document/d/1YVD4VaCCxaAE06_1hcAth9CLx1Wgdq9lxv8Z6z2_gmI/edit?usp=drivesdk&ouid=117141380880689331237" target="_blank" rel="noopener">단어장 열기 →</a>
+
+        <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm flex flex-col justify-between gap-3">
+          <div>
+            <div class="text-2xl mb-2">🐝</div>
+            <h3 class="font-black text-slate-900">GS2 Spelling Bee 단어장</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">3월 대회 대비 300단어 (Review 200 + High Frequency 100)</p>
+          </div>
+          <a href="https://docs.google.com/document/d/1YVD4VaCCxaAE06_1hcAth9CLx1Wgdq9lxv8Z6z2_gmI/edit?tab=t.0" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center py-2.5 px-4 rounded-2xl bg-purple-50 hover:bg-purple-100 text-purple-700 font-extrabold text-sm transition">
+            단어장 열기 ↗
+          </a>
         </div>
-        <div class="hub-card">
-          <strong>Math Tests 2A (96–127p)</strong>
-          <span>4쪽씩 8일 정복 코스</span>
-          <a href="https://drive.google.com/file/d/1oVTfpQueMZN8x_hfNb6_15MOa06TF0f_/view?usp=sharing" target="_blank" rel="noopener">교재 열기 →</a>
+
+        <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm flex flex-col justify-between gap-3">
+          <div>
+            <div class="text-2xl mb-2">📐</div>
+            <h3 class="font-black text-slate-900">Math Tests 2A (96~127쪽)</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">총 32쪽 교재 PDF (하루 4쪽씩 8회 완성 코스)</p>
+          </div>
+          <a href="https://drive.google.com/file/d/1oVTfpQueMZN8x_hfNb6_15MOa06TF0f_/view?usp=sharing" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center py-2.5 px-4 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-extrabold text-sm transition">
+            교재 열기 ↗
+          </a>
         </div>
-        <div class="hub-card">
-          <strong>11math 연산</strong>
-          <span>덧셈·뺄셈 1p + 곱셈 구구 빈칸 1p</span>
-          <a href="https://www.11math.com/calc#F5DC886F" target="_blank" rel="noopener">연산 사이트 열기 →</a>
+
+        <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm flex flex-col justify-between gap-3">
+          <div>
+            <div class="text-2xl mb-2">🧮</div>
+            <h3 class="font-black text-slate-900">11math 연산 사이트</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">덧셈·뺄셈(받아올림/내림) 1쪽 + 곱셈 구구 빈칸 1쪽</p>
+          </div>
+          <a href="https://www.11math.com/calc#F5DC886F" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center py-2.5 px-4 rounded-2xl bg-sky-50 hover:bg-sky-100 text-sky-700 font-extrabold text-sm transition">
+            사이트 이동 ↗
+          </a>
         </div>
-        <div class="hub-card">
-          <strong>Writing (One paragraph)</strong>
-          <span>창의적 한 문단 글쓰기</span>
-          <a href="https://drive.google.com/file/d/1uwqh3w9BOG3qbv4VlYXddjmQZ2y2Z0QN/view?usp=sharing" target="_blank" rel="noopener">과제 열기 →</a>
+
+        <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm flex flex-col justify-between gap-3">
+          <div>
+            <div class="text-2xl mb-2">✍️</div>
+            <h3 class="font-black text-slate-900">Writing (One paragraph)</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">주어진 주제(Prompt)로 창의적인 한 문단 글쓰기 PDF</p>
+          </div>
+          <a href="https://drive.google.com/file/d/1uwqh3w9BOG3qbv4VlYXddjmQZ2y2Z0QN/view?usp=sharing" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center py-2.5 px-4 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-extrabold text-sm transition">
+            과제 열기 ↗
+          </a>
         </div>
-        <div class="hub-card">
-          <strong>국어 겨울방학 숙제</strong>
-          <span>독서 30분(Narration), 국어활동 2-1, 독후감상문 4편, 그림일기 4편</span>
-          <span style="font-size:0.82rem;color:var(--muted);">제출: 2027.01.18(월)</span>
+
+        <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-sm flex flex-col justify-between gap-3">
+          <div>
+            <div class="text-2xl mb-2">🇰🇷</div>
+            <h3 class="font-black text-slate-900">GS2 국어 겨울방학 숙제 요약</h3>
+            <ul class="text-xs sm:text-sm text-slate-500 mt-1.5 space-y-1 list-disc list-inside">
+              <li>국어 독서 매일 30분 + Narration</li>
+              <li>&lt;국어활동 2-1&gt; 매일 정해진 분량 풀기</li>
+              <li>독후감상문 주 1회 (총 4편)</li>
+              <li>그림일기 주 1회 (총 4편)</li>
+            </ul>
+          </div>
+          <div class="py-2 px-3 rounded-xl bg-slate-50 text-slate-600 text-xs font-bold text-center">
+            제출일: 2027년 1월 18일 (월) 개학일
+          </div>
         </div>
       </div>
     </section>
+
+    <footer class="text-center text-xs text-slate-400 pt-2 pb-6">
+      ❄️ 바인이의 반짝반짝 빛나는 겨울방학을 응원해요! (모든 기록은 이 기기에 자동 저장됩니다)
+    </footer>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <!-- Toast Message -->
+  <div id="toast" class="bg-slate-900 text-white px-5 py-2.5 rounded-full text-sm font-extrabold shadow-lg"></div>
 
   <script>
     (function () {
-      const STORAGE_KEY = 'bain_winter_hw_2026_v1';
-      const START_DATE = new Date(2026, 11, 19);
-      const END_DATE = new Date(2027, 0, 17);
-      const RETURN_DATE = new Date(2027, 0, 18);
+      'use strict';
 
+      // ==========================================
+      // 1. Constants & Homework Definitions
+      // ==========================================
+      const STORAGE_KEY = 'bain_winter_hw_2026_v2';
+      const START_DATE = new Date(2026, 11, 19); // 2026-12-19
+      const END_DATE = new Date(2027, 0, 17);    // 2027-01-17
+      const RETURN_DATE = new Date(2027, 0, 18); // 2027-01-18
+      const DAY_NAMES = ['일', '월', '화', '수', '목', '금', '토'];
+
+      const LEVELS = [
+        { lv: 1, min: 0,   max: 14,  title: 'Lv.1 🌱 새싹 탐험가' },
+        { lv: 2, min: 15,  max: 39,  title: 'Lv.2 ⚡ 성실한 도전자' },
+        { lv: 3, min: 40,  max: 79,  title: 'Lv.3 🛡️ 겨울방학 기사' },
+        { lv: 4, min: 80,  max: 129, title: 'Lv.4 🏆 미션 마스터' },
+        { lv: 5, min: 130, max: 9999, title: 'Lv.5 👑 전설의 방학 챔피언' }
+      ];
+
+      const MISSIONS_DB = {
+        bible: {
+          id: 'bible', cat: 'Bible', badge: '매일 1쪽', icon: '📖',
+          title: '잠언(Proverbs) 읽기 & 묵상 + Sound-off 복습',
+          steps: [
+            '① 오늘 분량 잠언을 읽고 느낀 점(Reflection)을 1쪽 작성해요.',
+            '② 1학기에 외운 성경 암송(Bible Sound-off) 내용을 소리 내어 복습해요.'
+          ],
+          links: [{ label: 'Bible 자료 ↗', url: 'https://docs.google.com/document/d/1TqZWfsOuzD3sjrjdCGjFzeNu7JiOR9BsKzGJv5nkNsw/edit?tab=t.0' }]
+        },
+        read_en: {
+          id: 'read_en', cat: 'Reading', badge: '매일 30분', icon: '📚',
+          title: '영어 책 30분 읽기 + Reading Log 기록',
+          steps: [
+            '① 영어 책을 매일 최소 30분 이상 집중해서 읽어요.',
+            '② 다 읽은 뒤 Reading Log(독서 기록장)에 책 제목과 읽은 시간을 꼭 적어요.'
+          ]
+        },
+        raz: {
+          id: 'raz', cat: 'Reading', badge: '매일 1권', icon: '🎧',
+          title: 'RAZ 온라인 1권 읽기 + 소리 내어 녹음',
+          steps: [
+            '① RAZ-Kids에서 매일 최소 1권의 책을 골라 읽어요.',
+            '② 눈으로만 읽지 말고 꼭 큰 소리로 읽으며 녹음(Record)까지 완료해요.'
+          ]
+        },
+        spell: {
+          id: 'spell', cat: 'Spelling', badge: '매일 20단어', icon: '🐝',
+          title: 'Spelling Bee 20단어 연습',
+          steps: [
+            '① 3월 Spelling Bee 대회를 위해 단어장 300개 중 하루 20단어를 연습해요.',
+            '② 소리 내어 말하기(Saying) → 철자 외우기(Spelling) → 직접 써보기(Writing) 순서로 익혀요.'
+          ],
+          hasGame: true
+        },
+        write_en: {
+          id: 'write_en', cat: 'Writing', badge: '매일 1쪽', icon: '✍️',
+          title: 'One paragraph 창의적 글쓰기',
+          steps: [
+            '① 주어진 주제(Prompt)를 잘 읽고 아이디어를 떠올려요.',
+            '② 상상력과 창의력을 듬뿍 담아 멋진 한 문단(One paragraph) 글을 완성해요.'
+          ],
+          links: [{ label: 'Writing PDF ↗', url: 'https://drive.google.com/file/d/1uwqh3w9BOG3qbv4VlYXddjmQZ2y2Z0QN/view?usp=sharing' }]
+        },
+        math: {
+          id: 'math', cat: 'Math', badge: '매일 총 6쪽', icon: '📐',
+          title: 'Math Tests 2A (4쪽) + 11math 연산 (2쪽)',
+          steps: [
+            '① Math Tests 2A 교재(96~127쪽, 총 32쪽)를 하루 4쪽씩 풀어 8회 완성에 도전해요.',
+            '② 11math 사이트에서 \'덧셈·뺄셈(받아올림·받아내림 포함)\' 1쪽과 \'곱셈 구구 빈칸 속 수 찾기\' 1쪽을 풀어요.'
+          ],
+          links: [
+            { label: 'Math 2A PDF ↗', url: 'https://drive.google.com/file/d/1oVTfpQueMZN8x_hfNb6_15MOa06TF0f_/view?usp=sharing' },
+            { label: '11math 연산 ↗', url: 'https://www.11math.com/calc#F5DC886F' }
+          ]
+        },
+        ko_act: {
+          id: 'ko_act', cat: '국어활동', badge: '매일', icon: '✏️',
+          title: '<국어활동 2-1> 매일 정해진 분량 풀기',
+          steps: [
+            '① 그동안 배운 국어 내용을 복습하고 기초 학습 능력을 다지는 활동이에요.',
+            '② 주차별 학습 계획에 따라 매일 정해진 분량을 바인이 스스로 차근차근 풀어요.'
+          ]
+        },
+        ko_read: {
+          id: 'ko_read', cat: '국어 독서', badge: '매일 30분', icon: '🇰🇷',
+          title: '국어 책 30분 읽기 + Narration',
+          steps: [
+            '① 매일 30분씩 한국어 책을 읽고 독서 기록표(Reading Challenge)에 기록해요.',
+            '② 다 읽은 책 내용을 바인이 자신의 말로 부모님께 이야기(Narration)해 줘요.'
+          ]
+        },
+        pe: {
+          id: 'pe', cat: 'PE (줄넘기)', badge: '매일 30분', icon: '🏃‍♀️',
+          title: '줄넘기 대회 연습 30분',
+          steps: [
+            '① 줄넘기 대회(Jump Rope Contest)를 위해 매일 30분씩 신나게 연습해요.',
+            '② 오늘 기록한 최고 개수를 아래 칸에 적고 내일은 기록 경신에 도전해요!'
+          ],
+          isPE: true
+        },
+        happy: {
+          id: 'happy', cat: '겨울방학 생활', badge: '매일', icon: '☃️',
+          title: '건강하고 행복한 겨울방학 보내기',
+          steps: [
+            '① 맛있는 음식도 많이 먹고 신나게 뛰어놀며 건강하게 지내요.',
+            '② 가족, 친구들과 함께 소중하고 행복한 추억을 많이 만들어요.'
+          ]
+        }
+      };
+
+      const WEEKDAY_IDS = ['bible', 'read_en', 'raz', 'spell', 'write_en', 'math', 'ko_act', 'ko_read', 'pe', 'happy'];
+      const WEEKEND_IDS = ['read_en', 'raz', 'ko_read', 'pe', 'happy'];
+
+      const WEEKS = [
+        { idx: 0, label: '1주차 (12/19 ~ 12/25)' },
+        { idx: 1, label: '2주차 (12/26 ~ 1/1)' },
+        { idx: 2, label: '3주차 (1/2 ~ 1/8)' },
+        { idx: 3, label: '4주차 (1/9 ~ 1/17)' }
+      ];
+
+      // Complete 300 GS2 Spelling Bee Words (15 Stages x 20 Words)
       const WORD_BANK = [
         "shutter","porch","blink","meadow","tore","wail","sparrow","sew","bank","wade",
         "shiver","squirm","refuse","gobble","inquire","appetite","damp","prefer","carpenter","beam",
@@ -403,64 +545,63 @@
         "could","however","really","whole","without","crash","hurt","right","wind","important"
       ];
 
-      const TRAP_WORDS = [
-        { q: "동음이의어: '그들의 책' → ( ) books", a: "their" },
-        { q: "동음이의어: '거기에 있어' → It is over ( )", a: "there" },
-        { q: "축약형: '그들은 준비됐어' → ( ) ready", a: "they're" },
-        { q: "묵음 단어: '갑옷 입은 기사' → k_ight", a: "knight" },
-        { q: "묵음 단어: '문고리' → k_ob", a: "knob" },
-        { q: "축약형: '하지 않을 거야' → I ( ) do it", a: "won't" },
-        { q: "묵음 단어: '반죽하다' → k_ead", a: "knead" },
-        { q: "동음이의어: '소리를 듣다' → Can you ( ) me?", a: "hear" }
+      const TRAP_QUIZ = [
+        { q: "동음이의어: The kids forgot _____ backpacks. (그들의)", a: "their" },
+        { q: "동음이의어: Put the books over _____. (저기에)", a: "there" },
+        { q: "축약형: _____ going to the park! (그들은 ~이다)", a: "they're" },
+        { q: "동음이의어: Can you _____ the birds? (듣다)", a: "hear" },
+        { q: "동음이의어: Come _____, please! (여기에)", a: "here" },
+        { q: "묵음 단어: A brave _____ rode a horse. (기사, 묵음 k)", a: "knight" },
+        { q: "묵음 단어: Christmas _____ on the door. (리스, 묵음 w)", a: "wreath" },
+        { q: "묵음 단어: Turn the door _____. (문손잡이, 묵음 k)", a: "knob" },
+        { q: "묵음 단어: Bakers _____ the dough. (반죽하다, 묵음 k)", a: "knead" },
+        { q: "축약형: did not 의 줄임말은?", a: "didn't" },
+        { q: "축약형: will not 의 줄임말은?", a: "won't" },
+        { q: "축약형: cannot 의 줄임말은?", a: "can't" }
       ];
 
-      const WEEKDAY_MISSIONS = [
-        { id: "bible", cat: "Bible", title: "잠언 읽기 & 묵상 / Sound-off 복습", desc: "매일 1쪽 완료" },
-        { id: "read_en", cat: "Reading", title: "영어 독서 30분 + Reading Log", desc: "매일 30분 기록" },
-        { id: "raz", cat: "Reading", title: "RAZ 온라인 1권 + 소리 내어 녹음", desc: "매일 1권 녹음" },
-        { id: "spell", cat: "Spelling", title: "Spelling Bee 20단어 연습", desc: "말하기·철자·쓰기 (게임 연동)", hasGame: true },
-        { id: "write_en", cat: "Writing", title: "One paragraph 창의적 글쓰기", desc: "매일 1쪽" },
-        { id: "math", cat: "Math", title: "Math Tests 2A (4p) + 11math (2p)", desc: "매일 총 6쪽", isMath: true },
-        { id: "ko_act", cat: "국어", title: "국어활동 <국어활동 2-1> 매일 풀기", desc: "주차별 분량 스스로 풀기" },
-        { id: "ko_read", cat: "국어", title: "국어 독서 30분 + Narration", desc: "독서 기록표 & 내 말로 줄거리 말하기" },
-        { id: "pe", cat: "PE", title: "줄넘기 대회 연습 30분", desc: "오늘 최고 기록 입력", isPE: true },
-        { id: "happy", cat: "생활", title: "건강하고 행복한 겨울방학 보내기", desc: "맛있게 먹고 신나게 뛰어놀기" }
-      ];
+      // ==========================================
+      // 2. Date & State Utilities
+      // ==========================================
+      function fmtDate(d) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
 
-      const WEEKEND_MISSIONS = [
-        { id: "read_en", cat: "Reading", title: "영어 독서 30분 + Reading Log", desc: "주말 쉬어가기 루틴" },
-        { id: "raz", cat: "Reading", title: "RAZ 온라인 1권 + 소리 내어 녹음", desc: "주말 쉬어가기 루틴" },
-        { id: "ko_read", cat: "국어", title: "국어 독서 30분 + Narration", desc: "주말 쉬어가기 루틴" },
-        { id: "pe", cat: "PE", title: "줄넘기 대회 연습 30분", desc: "오늘 최고 기록 입력", isPE: true },
-        { id: "happy", cat: "생활", title: "건강하고 행복한 겨울방학 보내기", desc: "가족·친구와 소중한 추억 만들기" }
-      ];
+      const ALL_DATES = [];
+      for (let d = new Date(START_DATE); d <= END_DATE; d.setDate(d.getDate() + 1)) {
+        ALL_DATES.push(new Date(d));
+      }
 
-      const WEEKS = [
-        { idx: 0, label: "1주차 (12/19~12/25)" },
-        { idx: 1, label: "2주차 (12/26~1/1)" },
-        { idx: 2, label: "3주차 (1/2~1/8)" },
-        { idx: 3, label: "4주차 (1/9~1/17)" }
-      ];
-
-      let state = loadState();
-      let currentTab = 'hw';
-      let currentGameMode = 'block';
-      let currentStage = 0;
-      let gameIdx = 0;
-      let blockPicked = [];
-      let oralLives = 3;
-      let oralTarget = "";
-      let timedScore = 0;
-      let timedIdx = 0;
+      function getInitialDateStr() {
+        const todayStr = fmtDate(new Date());
+        return ALL_DATES.some(d => fmtDate(d) === todayStr) ? todayStr : '2026-12-19';
+      }
 
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) return JSON.parse(raw);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return {
+              selectedDate: parsed.selectedDate || getInitialDateStr(),
+              modeOverride: parsed.modeOverride || 'auto',
+              days: parsed.days || {},
+              pe: parsed.pe || {},
+              weekly: parsed.weekly || {
+                0: { speech1: false, speech2: false, essay: false, diary: false },
+                1: { speech1: false, speech2: false, essay: false, diary: false },
+                2: { speech1: false, speech2: false, essay: false, diary: false },
+                3: { speech1: false, speech2: false, essay: false, diary: false }
+              },
+              wrongWords: Array.isArray(parsed.wrongWords) ? parsed.wrongWords : [],
+              gameBonusStars: Number(parsed.gameBonusStars) || 0,
+              stageCleared: parsed.stageCleared || {}
+            };
+          }
         } catch (e) {}
         return {
+          selectedDate: getInitialDateStr(),
           modeOverride: 'auto',
-          selectedDate: '2026-12-19',
           days: {},
           pe: {},
           weekly: {
@@ -469,398 +610,884 @@
             2: { speech1: false, speech2: false, essay: false, diary: false },
             3: { speech1: false, speech2: false, essay: false, diary: false }
           },
-          wrongWords: []
+          wrongWords: [],
+          gameBonusStars: 0,
+          stageCleared: {}
         };
       }
 
       function saveState() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
       }
 
-      function toast(msg) {
-        const el = document.getElementById('toast');
-        el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(toast._t);
-        toast._t = setTimeout(() => el.classList.remove('show'), 1800);
-      }
+      let state = loadState();
+      let currentTab = 'hw';
+      let chestOpen = false;
 
-      function fmtDate(d) {
-        const y = d.getFullYear();
-        const m = String(d.getMonth() + 1).padStart(2, '0');
-        const day = String(d.getDate()).padStart(2, '0');
-        return `${y}-${m}-${day}`;
-      }
+      // Game runtime state
+      let gMode = 'block'; // 'block' | 'typing' | 'timed' | 'monster' | 'oral'
+      let gStage = 0;      // 0..14
+      let gIdx = 0;
+      let blockTiles = [];
+      let blockPicked = [];
+      let timedActive = false;
+      let timedLeft = 60;
+      let timedScore = 0;
+      let timedIdx = 0;
+      let timedInterval = null;
+      let oralLives = 3;
+      let oralIdx = 0;
+      let oralWords = [];
 
-      function getDates() {
-        const list = [];
-        const cur = new Date(START_DATE);
-        while (cur <= END_DATE) {
-          list.push(new Date(cur));
-          cur.setDate(cur.getDate() + 1);
-        }
-        return list;
-      }
-
-      function isWeekendDate(dateStr) {
-        const [y, m, d] = dateStr.split('-').map(Number);
+      function isWeekendStr(ds) {
+        const [y, m, d] = ds.split('-').map(Number);
         const dow = new Date(y, m - 1, d).getDay();
         return dow === 0 || dow === 6;
       }
 
-      function activeMode(dateStr) {
+      function getModeForDate(ds) {
         if (state.modeOverride === 'weekday' || state.modeOverride === 'weekend') return state.modeOverride;
-        return isWeekendDate(dateStr) ? 'weekend' : 'weekday';
+        return isWeekendStr(ds) ? 'weekend' : 'weekday';
       }
 
-      function getMissionsForDate(dateStr) {
-        return activeMode(dateStr) === 'weekend' ? WEEKEND_MISSIONS : WEEKDAY_MISSIONS;
+      function getMissionIdsForDate(ds) {
+        return getModeForDate(ds) === 'weekend' ? WEEKEND_IDS : WEEKDAY_IDS;
       }
 
-      function speakWord(word) {
+      function isDayAllClear(ds) {
+        const ids = getMissionIdsForDate(ds);
+        const dayMap = state.days[ds] || {};
+        return ids.length > 0 && ids.every(id => Boolean(dayMap[id]));
+      }
+
+      // ==========================================
+      // 3. Visual Effects (Confetti, Floating Stars, Toast)
+      // ==========================================
+      const confettiCanvas = document.getElementById('confetti-canvas');
+      const ctx = confettiCanvas.getContext('2d');
+      let particles = [];
+      let animating = false;
+
+      function resizeCanvas() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function launchConfetti() {
+        const colors = ['#f59e0b', '#ec4899', '#38bdf8', '#10b981', '#8b5cf6', '#ef4444'];
+        for (let i = 0; i < 85; i++) {
+          particles.push({
+            x: window.innerWidth * (0.2 + Math.random() * 0.6),
+            y: window.innerHeight * 0.35,
+            vx: (Math.random() - 0.5) * 14,
+            vy: Math.random() * -12 - 3,
+            size: Math.random() * 7 + 5,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * 360,
+            rotSpeed: (Math.random() - 0.5) * 12,
+            opacity: 1
+          });
+        }
+        if (!animating) {
+          animating = true;
+          requestAnimationFrame(tickConfetti);
+        }
+      }
+
+      function tickConfetti() {
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.35;
+          p.rot += p.rotSpeed;
+          p.opacity -= 0.012;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.globalAlpha = Math.max(0, p.opacity);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        });
+        particles = particles.filter(p => p.opacity > 0 && p.y < confettiCanvas.height + 20);
+        if (particles.length > 0) {
+          requestAnimationFrame(tickConfetti);
+        } else {
+          animating = false;
+          ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        }
+      }
+
+      function spawnFloatReward(text, x, y, colorClass) {
+        const el = document.createElement('div');
+        el.className = `float-reward ${colorClass || 'text-amber-500'}`;
+        el.textContent = text;
+        el.style.left = `${x || window.innerWidth / 2}px`;
+        el.style.top = `${y || window.innerHeight / 2}px`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1050);
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => t.classList.remove('show'), 2000);
+      }
+
+      function speakWord(word, rate = 0.9) {
         try {
           if ('speechSynthesis' in window) {
             window.speechSynthesis.cancel();
             const u = new SpeechSynthesisUtterance(word);
             u.lang = 'en-US';
-            u.rate = 0.85;
+            u.rate = rate;
             window.speechSynthesis.speak(u);
           }
         } catch (e) {}
       }
 
-      function renderAll() {
-        const now = new Date();
-        const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const diffDays = Math.ceil((RETURN_DATE - todayMidnight) / 86400000);
-        document.getElementById('ddayText').textContent = diffDays >= 0 ? `D-${diffDays}` : `D+${Math.abs(diffDays)}`;
+      // ==========================================
+      // 4. Reward & Stats Calculation
+      // ==========================================
+      function computeRewards() {
+        let dailyStars = 0;
+        let hearts = 0;
 
-        const dates = getDates();
-        document.getElementById('dayJumpRow').innerHTML = dates.map((d, i) => {
+        ALL_DATES.forEach(d => {
           const ds = fmtDate(d);
-          const wk = isWeekendDate(ds) ? ' weekend' : '';
-          const act = ds === state.selectedDate ? ' active' : '';
-          return `<button class="day-pill${wk}${act}" data-date="${ds}">${d.getMonth() + 1}/${d.getDate()}(${i + 1}일)</button>`;
-        }).join('');
+          const dayMap = state.days[ds] || {};
+          Object.values(dayMap).forEach(v => { if (v) dailyStars += 1; });
+          if (isDayAllClear(ds)) hearts += 1;
+        });
 
-        const mode = activeMode(state.selectedDate);
-        document.getElementById('selectedDateLabel').textContent = state.selectedDate;
-        document.getElementById('modeBadge').textContent = mode === 'weekend' ? '🌿 주말 쉬어가기 모드' : '📚 평일 집중 모드';
+        let weeklyStars = 0;
+        WEEKS.forEach(w => {
+          const ws = state.weekly[w.idx] || {};
+          ['speech1', 'speech2', 'essay', 'diary'].forEach(k => {
+            if (ws[k]) weeklyStars += 2;
+          });
+        });
 
-        const missions = getMissionsForDate(state.selectedDate);
+        const totalStars = dailyStars + weeklyStars + (state.gameBonusStars || 0);
+        return { totalStars, hearts };
+      }
+
+      function getLevelInfo(stars) {
+        for (let i = 0; i < LEVELS.length; i++) {
+          if (stars <= LEVELS[i].max) {
+            const cur = LEVELS[i];
+            const next = LEVELS[i + 1];
+            if (!next) {
+              return { title: cur.title, pct: 100, nextText: '최고 레벨 달성! 정말 대단해요! 👑' };
+            }
+            const span = next.min - cur.min;
+            const prog = Math.max(0, stars - cur.min);
+            const pct = Math.min(100, Math.round((prog / span) * 100));
+            return {
+              title: cur.title,
+              pct,
+              nextText: `다음 레벨(${next.title.split(' ')[1]} ${next.title.split(' ')[2]})까지 ⭐ ${next.min - stars}개 남았어요!`
+            };
+          }
+        }
+        return { title: LEVELS[4].title, pct: 100, nextText: '최고 레벨 달성!' };
+      }
+
+      // ==========================================
+      // 5. Render Functions
+      // ==========================================
+      function renderAll() {
+        // D-Day
+        const now = new Date();
+        const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const diff = Math.ceil((RETURN_DATE - todayMid) / 86400000);
+        document.getElementById('dday-text').textContent = diff > 0 ? `D-${diff}` : diff === 0 ? 'D-Day!' : `D+${Math.abs(diff)}`;
+
+        // Rewards & Level Banner
+        const { totalStars, hearts } = computeRewards();
+        const lvInfo = getLevelInfo(totalStars);
+        document.getElementById('total-stars').textContent = totalStars;
+        document.getElementById('total-hearts').textContent = hearts;
+        document.getElementById('rank-badge').textContent = lvInfo.title;
+        document.getElementById('next-level-text').textContent = lvInfo.nextText;
+        document.getElementById('level-progress-bar').style.width = `${lvInfo.pct}%`;
+
+        // Treasure Chest Board
+        document.getElementById('chest-heart-label').textContent = `${hearts} / 30개`;
+        document.getElementById('chest-star-label').textContent = `${totalStars}개 획득`;
+        const hGrid = document.getElementById('chest-hearts-grid');
+        hGrid.innerHTML = Array.from({ length: 30 }, (_, i) =>
+          `<div class="aspect-square rounded-lg flex items-center justify-center text-sm ${i < hearts ? 'bg-rose-100 border border-rose-200' : 'bg-slate-50 border border-slate-100 opacity-40'}">${i < hearts ? '💖' : '🤍'}</div>`
+        ).join('');
+
+        const starSlots = Math.max(30, Math.min(150, Math.ceil((totalStars + 10) / 10) * 10));
+        const sGrid = document.getElementById('chest-stars-grid');
+        sGrid.innerHTML = Array.from({ length: starSlots }, (_, i) =>
+          `<span class="w-7 h-7 rounded-lg flex items-center justify-center text-sm ${i < totalStars ? 'bg-amber-100 border border-amber-200' : 'bg-slate-50 border border-slate-100 opacity-35'}">${i < totalStars ? '⭐' : '☆'}</span>`
+        ).join('');
+
+        // Summary Stats
+        const ids = getMissionIdsForDate(state.selectedDate);
         const dayMap = state.days[state.selectedDate] || {};
-        let doneCount = 0;
+        const doneToday = ids.filter(id => Boolean(dayMap[id])).length;
+        const pctToday = ids.length ? Math.round((doneToday / ids.length) * 100) : 0;
+        document.getElementById('stat-today-pct').textContent = `${pctToday}%`;
+        document.getElementById('stat-today-bar').style.width = `${pctToday}%`;
 
-        document.getElementById('missionList').innerHTML = missions.map(m => {
-          const checked = !!dayMap[m.id];
-          if (checked) doneCount++;
-          const peVal = state.pe[state.selectedDate] || '';
-          return `
-            <div class="mission-card ${checked ? 'done' : ''}">
-              <div class="mission-left">
-                <button class="check-box" data-toggle="${m.id}" aria-label="체크">${checked ? '✓' : ''}</button>
-                <div>
-                  <div class="mission-meta">${m.cat}</div>
-                  <div class="mission-title">${m.title}</div>
-                  <div class="mission-desc">${m.desc}</div>
-                  ${m.isPE ? `
-                    <div class="pe-row">
-                      <input type="number" id="peInput" placeholder="최고 개수" value="${peVal}" />
-                      <button class="btn" id="savePeBtn">기록 저장</button>
-                    </div>
-                  ` : ''}
-                </div>
-              </div>
-              <div class="mission-actions">
-                ${m.hasGame ? `<button class="btn primary" data-jump-game="1">🎮 게임</button>` : ''}
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        const pct = missions.length ? Math.round((doneCount / missions.length) * 100) : 0;
-        document.getElementById('todayPct').textContent = `${pct}%`;
-        document.getElementById('todayBar').style.width = `${pct}%`;
-
-        let mathDays = 0;
-        Object.values(state.days).forEach(d => { if (d && d.math) mathDays++; });
-        const mathShown = Math.min(mathDays, 8);
-        document.getElementById('mathProgress').textContent = `${mathShown} / 8회`;
-        document.getElementById('mathBar').style.width = `${(mathShown / 8) * 100}%`;
+        let mathDone = 0;
+        Object.values(state.days).forEach(d => { if (d && d.math) mathDone++; });
+        const mathClamped = Math.min(8, mathDone);
+        document.getElementById('stat-math').textContent = `${mathClamped} / 8회`;
+        document.getElementById('stat-math-bar').style.width = `${(mathClamped / 8) * 100}%`;
 
         let essayDone = 0, diaryDone = 0;
-        document.getElementById('weeklyGrid').innerHTML = WEEKS.map(w => {
-          const wState = state.weekly[w.idx] || {};
-          if (wState.essay) essayDone++;
-          if (wState.diary) diaryDone++;
+        WEEKS.forEach(w => {
+          const ws = state.weekly[w.idx] || {};
+          if (ws.essay) essayDone++;
+          if (ws.diary) diaryDone++;
+        });
+        document.getElementById('stat-essay').textContent = `${essayDone} / 4편`;
+        document.getElementById('stat-essay-bar').style.width = `${(essayDone / 4) * 100}%`;
+        document.getElementById('stat-diary').textContent = `${diaryDone} / 4편`;
+        document.getElementById('stat-diary-bar').style.width = `${(diaryDone / 4) * 100}%`;
+
+        // Date Strip
+        const strip = document.getElementById('date-strip');
+        strip.innerHTML = ALL_DATES.map(d => {
+          const ds = fmtDate(d);
+          const isSel = ds === state.selectedDate;
+          const isWk = isWeekendStr(ds);
+          const clear = isDayAllClear(ds);
+          const cls = isSel
+            ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
+            : isWk
+              ? 'bg-emerald-50/70 text-emerald-900 border-emerald-200 border-dashed hover:bg-emerald-100'
+              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-sky-50';
           return `
-            <div class="weekly-card">
-              <strong>${w.label}</strong>
-              <div class="weekly-item">
-                <span>Speech Meet (주 2회)</span>
-                <span style="display:flex;gap:4px;">
-                  <button class="btn ${wState.speech1 ? 'ok' : ''}" data-wk="${w.idx}:speech1">1회</button>
-                  <button class="btn ${wState.speech2 ? 'ok' : ''}" data-wk="${w.idx}:speech2">2회</button>
-                </span>
-              </div>
-              <div class="weekly-item">
-                <span>국어 독후감상문</span>
-                <button class="btn ${wState.essay ? 'ok' : ''}" data-wk="${w.idx}:essay">${wState.essay ? '완료 ✓' : '체크'}</button>
-              </div>
-              <div class="weekly-item">
-                <span>국어 그림일기</span>
-                <button class="btn ${wState.diary ? 'ok' : ''}" data-wk="${w.idx}:diary">${wState.diary ? '완료 ✓' : '체크'}</button>
-              </div>
-            </div>
+            <button type="button" data-date="${ds}" class="flex-shrink-0 px-3 py-2 rounded-2xl border text-center transition min-w-[64px] ${cls}">
+              <div class="text-[11px] font-bold opacity-80">${DAY_NAMES[d.getDay()]}</div>
+              <div class="text-sm font-black">${d.getMonth() + 1}/${d.getDate()}</div>
+              <div class="text-xs h-4 leading-4">${clear ? '💖' : isWk ? '🌿' : ''}</div>
+            </button>
           `;
         }).join('');
 
-        document.getElementById('essayCount').textContent = `${essayDone} / 4편`;
-        document.getElementById('essayBar').style.width = `${(essayDone / 4) * 100}%`;
-        document.getElementById('diaryCount').textContent = `${diaryDone} / 4편`;
-        document.getElementById('diaryBar').style.width = `${(diaryDone / 4) * 100}%`;
+        // Selected Date Title & Mode Buttons
+        const [sy, sm, sd] = state.selectedDate.split('-').map(Number);
+        const sObj = new Date(sy, sm - 1, sd);
+        document.getElementById('selected-date-title').textContent = `${sy}년 ${sm}월 ${sd}일 (${DAY_NAMES[sObj.getDay()]})`;
 
-        document.getElementById('wrongBankCount').textContent = `오답 몬스터: ${state.wrongWords.length}개`;
-        renderStages();
-        renderGame();
-      }
-
-      function renderStages() {
-        const totalStages = Math.ceil(WORD_BANK.length / 20);
-        document.getElementById('stageGrid').innerHTML = Array.from({ length: totalStages }, (_, i) => {
-          const active = i === currentStage ? ' active' : '';
-          return `<div class="stage-card${active}" data-stage="${i}"><strong>Stage ${i + 1}</strong><div style="font-size:0.78rem;color:var(--muted);">단어 ${i * 20 + 1}~${Math.min((i + 1) * 20, WORD_BANK.length)}</div></div>`;
-        }).join('');
-      }
-
-      function getStageWords() {
-        return WORD_BANK.slice(currentStage * 20, currentStage * 20 + 20);
-      }
-
-      function renderGame() {
-        const box = document.getElementById('gameStage');
-        const words = getStageWords();
-        const target = words[gameIdx % words.length] || 'apple';
-        const isBoss = (gameIdx % words.length) >= words.length - 3;
-
-        if (currentGameMode === 'block') {
-          const letters = target.split('').map((ch, idx) => ({ ch, idx })).sort((a, b) => a.ch.localeCompare(b.ch));
-          box.innerHTML = `
-            <h3>🧩 블록 조립 — Stage ${currentStage + 1} (${(gameIdx % words.length) + 1}/20) ${isBoss ? '👾 BOSS' : ''}</h3>
-            <button class="btn primary" id="speakBtn">🔊 발음 듣기</button>
-            <div style="margin:12px 0;font-size:1.35rem;font-weight:900;letter-spacing:4px;">선택: ${blockPicked.join('') || '_'.repeat(target.length)}</div>
-            <div class="tiles">
-              ${letters.map((item, i) => `<button class="tile" data-tile="${item.ch}" data-tidx="${i}">${item.ch}</button>`).join('')}
-            </div>
-            <button class="btn" id="clearTilesBtn">지우기</button>
-            <div class="feedback" id="gameFeedback"></div>
-          `;
-        } else if (currentGameMode === 'typing') {
-          box.innerHTML = `
-            <h3>⌨️ 실전 타이핑 &amp; 보스전 — Stage ${currentStage + 1} (${(gameIdx % words.length) + 1}/20) ${isBoss ? '👾 BOSS' : ''}</h3>
-            <button class="btn primary" id="speakBtn">🔊 발음 듣기</button>
-            <div style="margin:12px 0;">
-              <input class="word-input" id="typingInput" placeholder="철자를 입력하세요" autocomplete="off" />
-              <button class="btn ok" id="checkTypingBtn">확인</button>
-            </div>
-            <div class="feedback" id="gameFeedback"></div>
-          `;
-        } else if (currentGameMode === 'timed') {
-          const item = TRAP_WORDS[timedIdx % TRAP_WORDS.length];
-          box.innerHTML = `
-            <h3>⚡ 60초 함정 단어 타임어택 · 점수: ${timedScore}</h3>
-            <p style="font-size:1.05rem;font-weight:700;">${item.q}</p>
-            <input class="word-input" id="trapInput" placeholder="정답 입력" autocomplete="off" />
-            <button class="btn ok" id="checkTrapBtn">제출</button>
-            <div class="feedback" id="gameFeedback"></div>
-          `;
+        const effMode = getModeForDate(state.selectedDate);
+        const modeBadge = document.getElementById('mode-badge');
+        if (effMode === 'weekend') {
+          modeBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800';
+          modeBadge.textContent = '🌿 주말 쉬어가기 모드 (5가지)';
         } else {
-          if (!oralTarget) oralTarget = words[Math.floor(Math.random() * words.length)];
-          box.innerHTML = `
-            <h3>❤️ 3목숨 구두 서바이벌 · 남은 목숨: ${'♥'.repeat(oralLives)}${'♡'.repeat(3 - oralLives)}</h3>
-            <p style="color:var(--muted);">부모님이 단어를 불러주고, 바인이가 소리 내어 스펠링을 말한 뒤 결과를 눌러주세요.</p>
-            <button class="btn primary" id="speakOralBtn">🔊 단어 듣기</button>
-            <button class="btn ok" id="oralPassBtn">통과 (Spelling 완료 체크)</button>
-            <button class="btn warn" id="oralFailBtn">목숨 -1</button>
-            <div style="margin-top:10px;font-size:0.9rem;color:var(--muted);">정답 확인용: <strong>${oralTarget}</strong></div>
+          modeBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-800';
+          modeBadge.textContent = '⚡ 평일 집중 모드 (10가지)';
+        }
+
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+          const active = btn.dataset.mode === state.modeOverride;
+          btn.className = active
+            ? 'mode-btn px-3 py-2 rounded-xl text-xs font-extrabold border border-sky-600 bg-sky-600 text-white transition'
+            : 'mode-btn px-3 py-2 rounded-xl text-xs font-extrabold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition';
+        });
+
+        // All-Clear Banner
+        const banner = document.getElementById('all-clear-banner');
+        if (isDayAllClear(state.selectedDate)) banner.classList.remove('hidden');
+        else banner.classList.add('hidden');
+
+        // Daily Missions
+        document.getElementById('daily-count-label').textContent = `${doneToday} / ${ids.length} 완료`;
+        const bestPE = Object.values(state.pe).reduce((max, v) => Math.max(max, parseInt(v, 10) || 0), 0);
+        const todayPE = state.pe[state.selectedDate] || '';
+
+        document.getElementById('mission-list').innerHTML = ids.map(id => {
+          const m = MISSIONS_DB[id];
+          const checked = Boolean(dayMap[id]);
+          const linksHtml = (m.links || []).map(l =>
+            `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-xl bg-white hover:bg-sky-50 text-sky-700 border border-sky-200 text-xs font-extrabold transition">${l.label}</a>`
+          ).join('');
+          const gameBtnHtml = m.hasGame
+            ? `<button type="button" data-action="jump-game" class="inline-flex items-center px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-amber-950 text-xs font-extrabold transition">🎮 게임하러 가기</button>`
+            : '';
+          const peHtml = m.isPE ? `
+            <div class="mt-3 flex flex-wrap items-center gap-2 bg-amber-50/80 border border-amber-200/70 rounded-2xl p-2.5 w-fit">
+              <span class="text-xs font-extrabold text-amber-900">🏆 오늘 최고:</span>
+              <input id="pe-input" type="number" min="0" max="9999" value="${todayPE}" placeholder="개수" class="w-20 px-2.5 py-1 rounded-xl bg-white border border-amber-300 text-center text-sm font-black text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              <button type="button" data-action="save-pe" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold transition">저장</button>
+              <span class="text-xs font-bold text-amber-800 ml-1">역대 최고: <b>${bestPE}개</b></span>
+            </div>
+          ` : '';
+
+          return `
+            <div class="rounded-3xl border-2 p-4 sm:p-5 transition flex items-start gap-3.5 ${checked ? 'bg-emerald-50/60 border-emerald-300' : 'bg-white border-slate-100 hover:border-sky-200'}">
+              <button type="button" data-toggle-task="${m.id}" aria-label="${m.title} 완료 체크"
+                class="mt-0.5 w-8 h-8 rounded-xl flex-shrink-0 flex items-center justify-center border-2 font-black text-base transition ${checked ? 'bg-emerald-500 border-emerald-500 text-white shadow-xs' : 'bg-white border-slate-300 text-transparent hover:border-sky-400'}">
+                ✓
+              </button>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-lg">${m.icon}</span>
+                  <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">${m.cat}</span>
+                  <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">${m.badge}</span>
+                  ${checked ? '<span class="text-xs font-extrabold text-emerald-600">⭐ +1 획득!</span>' : ''}
+                </div>
+                <h4 class="text-base sm:text-lg font-black mt-1.5 ${checked ? 'line-through text-slate-400' : 'text-slate-900'}">${m.title}</h4>
+                <div class="mt-2 bg-slate-50/90 rounded-2xl p-3 border border-slate-100 space-y-1">
+                  <div class="text-[11px] font-extrabold text-sky-600 uppercase">어떻게 할까?</div>
+                  ${m.steps.map(s => `<p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${s}</p>`).join('')}
+                </div>
+                ${(linksHtml || gameBtnHtml) ? `<div class="flex flex-wrap gap-2 mt-3">${linksHtml}${gameBtnHtml}</div>` : ''}
+                ${peHtml}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Weekly Missions
+        document.getElementById('weekly-grid').innerHTML = WEEKS.map(w => {
+          const ws = state.weekly[w.idx] || {};
+          return `
+            <div class="rounded-2xl border border-slate-200/80 bg-slate-50/50 p-4 space-y-2.5">
+              <div class="font-black text-sm text-slate-800">${w.label}</div>
+              <div class="flex items-center justify-between text-xs sm:text-sm py-1.5 border-t border-slate-200/60">
+                <span class="font-bold text-slate-700">🎤 Speech Meet (주 2회)</span>
+                <div class="flex gap-1.5">
+                  <button type="button" data-weekly="${w.idx}:speech1" class="px-3 py-1.5 rounded-xl font-extrabold text-xs border transition ${ws.speech1 ? 'bg-rose-500 text-white border-rose-500' : 'bg-white text-slate-600 border-slate-200 hover:bg-rose-50'}">1회 ${ws.speech1 ? '✓' : ''}</button>
+                  <button type="button" data-weekly="${w.idx}:speech2" class="px-3 py-1.5 rounded-xl font-extrabold text-xs border transition ${ws.speech2 ? 'bg-rose-500 text-white border-rose-500' : 'bg-white text-slate-600 border-slate-200 hover:bg-rose-50'}">2회 ${ws.speech2 ? '✓' : ''}</button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-xs sm:text-sm py-1.5 border-t border-slate-200/60">
+                <span class="font-bold text-slate-700">📝 국어 독후감상문</span>
+                <button type="button" data-weekly="${w.idx}:essay" class="px-3 py-1.5 rounded-xl font-extrabold text-xs border transition ${ws.essay ? 'bg-emerald-500 text-white border-emerald-500' : 'bg-white text-slate-600 border-slate-200 hover:bg-emerald-50'}">${ws.essay ? '완료 ✓ (+2⭐)' : '체크하기'}</button>
+              </div>
+              <div class="flex items-center justify-between text-xs sm:text-sm py-1.5 border-t border-slate-200/60">
+                <span class="font-bold text-slate-700">🎨 국어 그림일기</span>
+                <button type="button" data-weekly="${w.idx}:diary" class="px-3 py-1.5 rounded-xl font-extrabold text-xs border transition ${ws.diary ? 'bg-amber-500 text-white border-amber-500' : 'bg-white text-slate-600 border-slate-200 hover:bg-amber-50'}">${ws.diary ? '완료 ✓ (+2⭐)' : '체크하기'}</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        renderGameUI();
+      }
+
+      // ==========================================
+      // 6. Spelling Bee 300 Game Rendering & Logic
+      // ==========================================
+      function getStageWords() {
+        return WORD_BANK.slice(gStage * 20, gStage * 20 + 20);
+      }
+
+      function setupBlockTilesForWord(word) {
+        blockTiles = word.split('').map((ch, idx) => ({ id: idx, ch, used: false }));
+        for (let i = blockTiles.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [blockTiles[i], blockTiles[j]] = [blockTiles[j], blockTiles[i]];
+        }
+        blockPicked = [];
+      }
+
+      function stopTimedQuiz() {
+        if (timedInterval) {
+          clearInterval(timedInterval);
+          timedInterval = null;
+        }
+        timedActive = false;
+      }
+
+      function awardGameBonus(reasonMsg, x, y) {
+        state.gameBonusStars = (state.gameBonusStars || 0) + 3;
+        state.days[state.selectedDate] = state.days[state.selectedDate] || {};
+        state.days[state.selectedDate].spell = true;
+        saveState();
+        launchConfetti();
+        spawnFloatReward('+3 ⭐', x, y, 'text-amber-500');
+        showToast(`${reasonMsg} (+3⭐ & Spelling 자동 체크!)`);
+        renderAll();
+      }
+
+      function renderGameUI() {
+        document.getElementById('wrong-monster-badge').textContent = `👾 오답 몬스터: ${state.wrongWords.length}마리`;
+
+        document.querySelectorAll('.gmode-btn').forEach(btn => {
+          const active = btn.dataset.gmode === gMode;
+          btn.className = active
+            ? 'gmode-btn py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-extrabold border border-amber-500 bg-amber-500 text-white shadow-xs transition'
+            : 'gmode-btn py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-extrabold border border-slate-200 bg-white text-slate-700 hover:bg-amber-50 transition';
+        });
+
+        // Show stage selector for block, typing, oral
+        const showStages = gMode === 'block' || gMode === 'typing' || gMode === 'oral';
+        document.getElementById('stage-selector-wrap').classList.toggle('hidden', !showStages);
+
+        document.getElementById('stage-grid').innerHTML = Array.from({ length: 15 }, (_, i) => {
+          const active = i === gStage;
+          const cleared = Boolean(state.stageCleared[i]);
+          return `
+            <button type="button" data-stage="${i}" class="p-2.5 rounded-2xl border-2 text-center transition ${active ? 'bg-amber-50 border-amber-400 text-amber-950' : 'bg-white border-slate-100 hover:border-amber-200 text-slate-700'}">
+              <div class="text-xs font-black">Stage ${i + 1} ${cleared ? '⭐' : ''}</div>
+              <div class="text-[11px] text-slate-400 font-semibold">${i * 20 + 1}~${(i + 1) * 20}</div>
+            </button>
+          `;
+        }).join('');
+
+        const arena = document.getElementById('game-arena');
+        const words = getStageWords();
+
+        if (gMode === 'block') {
+          const word = words[gIdx % words.length];
+          if (blockTiles.length !== word.length || blockTiles.map(t => t.ch).sort().join('') !== word.split('').sort().join('')) {
+            setupBlockTilesForWord(word);
+          }
+          const slotsHtml = Array.from({ length: word.length }, (_, i) => {
+            const p = blockPicked[i];
+            return p
+              ? `<button type="button" data-unpick="${i}" class="w-11 h-12 rounded-2xl bg-sky-500 text-white font-black text-xl shadow-xs">${p.ch}</button>`
+              : `<div class="w-11 h-12 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 flex items-center justify-center text-slate-300 font-black">_</div>`;
+          }).join('');
+          const tilesHtml = blockTiles.map((t, idx) =>
+            `<button type="button" data-pick="${idx}" ${t.used ? 'disabled' : ''} class="w-11 h-12 rounded-2xl font-black text-xl border-2 transition ${t.used ? 'bg-slate-100 text-slate-300 border-slate-200' : 'bg-amber-100 hover:bg-amber-200 text-amber-950 border-amber-300'}">${t.ch}</button>`
+          ).join('');
+
+          arena.innerHTML = `
+            <div class="space-y-5 text-center">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-500">
+                <span>🧩 Stage ${gStage + 1} 블록 조립</span>
+                <span>${(gIdx % 20) + 1} / 20 단어</span>
+              </div>
+              <div class="flex justify-center gap-2">
+                <button type="button" data-speak="${word}" data-rate="0.9" class="px-5 py-3 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-sm shadow-xs">🔊 발음 듣기</button>
+                <button type="button" data-speak="${word}" data-rate="0.65" class="px-4 py-3 rounded-2xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-extrabold text-sm">🐢 천천히</button>
+              </div>
+              <div class="flex flex-wrap justify-center gap-2 py-2">${slotsHtml}</div>
+              <div class="flex flex-wrap justify-center gap-2">${tilesHtml}</div>
+              <div class="flex justify-center gap-2 pt-2">
+                <button type="button" data-action="block-clear" class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-extrabold text-sm">🔄 지우기</button>
+                <button type="button" data-action="block-check" class="px-6 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm shadow-xs">✅ 정답 확인</button>
+              </div>
+              <div id="game-fb" class="text-sm font-extrabold min-h-[24px]"></div>
+            </div>
+          `;
+        } else if (gMode === 'typing') {
+          const word = words[gIdx % words.length];
+          const isBoss = (gIdx % 20) >= 17;
+          arena.innerHTML = `
+            <div class="space-y-5 text-center max-w-md mx-auto">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-500">
+                <span>⌨️ Stage ${gStage + 1} 실전 타이핑</span>
+                <span>${(gIdx % 20) + 1} / 20 단어</span>
+              </div>
+              ${isBoss ? '<div class="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 font-black text-sm">👾 BOSS WORD 등장! 정확히 입력해 물리치세요!</div>' : ''}
+              <div class="flex justify-center gap-2">
+                <button type="button" data-speak="${word}" data-rate="0.9" class="px-5 py-3 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-sm shadow-xs">🔊 발음 듣기</button>
+                <button type="button" data-speak="${word}" data-rate="0.65" class="px-4 py-3 rounded-2xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-extrabold text-sm">🐢 천천히</button>
+              </div>
+              <div class="flex gap-2">
+                <input id="typing-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="들리는 단어를 입력하세요"
+                  class="flex-1 px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-sky-500 focus:outline-none text-center font-black text-lg" />
+                <button type="button" data-action="typing-check" class="px-5 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold">확인</button>
+              </div>
+              <div id="game-fb" class="text-sm font-extrabold min-h-[24px]"></div>
+            </div>
+          `;
+        } else if (gMode === 'timed') {
+          if (!timedActive) {
+            arena.innerHTML = `
+              <div class="text-center py-6 space-y-4">
+                <div class="text-4xl">⚡</div>
+                <h3 class="text-xl font-black text-slate-900">60초 함정 단어 타임어택!</h3>
+                <p class="text-sm text-slate-500">동음이의어(their/there/they're), 묵음 단어(knight, wreath), 축약형(didn't, won't)을 60초 안에 맞혀보세요!</p>
+                <button type="button" data-action="timed-start" class="px-7 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-base shadow-sm">🚀 60초 도전 시작!</button>
+              </div>
+            `;
+          } else {
+            const qObj = TRAP_QUIZ[timedIdx % TRAP_QUIZ.length];
+            arena.innerHTML = `
+              <div class="space-y-4 text-center max-w-md mx-auto">
+                <div class="flex justify-between font-black text-sm">
+                  <span class="text-rose-600">⏱️ 남은 시간: <span id="timed-left">${timedLeft}</span>초</span>
+                  <span class="text-indigo-600">점수: ${timedScore}점</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-100 font-extrabold text-slate-900">${qObj.q}</div>
+                <div class="flex gap-2">
+                  <input id="timed-input" type="text" autocomplete="off" autocapitalize="off" placeholder="정답 입력"
+                    class="flex-1 px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none text-center font-black text-lg" />
+                  <button type="button" data-action="timed-check" class="px-5 py-3 rounded-2xl bg-indigo-600 text-white font-extrabold">제출</button>
+                </div>
+                <div id="game-fb" class="text-sm font-extrabold min-h-[24px]"></div>
+              </div>
+            `;
+          }
+        } else if (gMode === 'monster') {
+          if (state.wrongWords.length === 0) {
+            arena.innerHTML = `
+              <div class="text-center py-8 space-y-2 text-slate-400">
+                <div class="text-4xl">✨</div>
+                <p class="font-extrabold text-slate-600">현재 오답 몬스터가 없어요!</p>
+                <p class="text-xs">게임 중 틀린 단어가 자동으로 이곳에 모여 복습할 수 있어요.</p>
+              </div>
+            `;
+          } else {
+            const target = state.wrongWords[0];
+            arena.innerHTML = `
+              <div class="space-y-5 text-center max-w-md mx-auto">
+                <div class="text-xs font-extrabold text-rose-600">👾 남은 오답 몬스터: ${state.wrongWords.length}마리</div>
+                <div class="text-4xl">👾</div>
+                <p class="text-sm font-bold text-slate-600">발음을 듣고 정확히 입력해 몬스터를 물리치세요!</p>
+                <div class="flex justify-center gap-2">
+                  <button type="button" data-speak="${target}" data-rate="0.9" class="px-5 py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-sm">🔊 발음 듣기</button>
+                  <button type="button" data-speak="${target}" data-rate="0.65" class="px-4 py-3 rounded-2xl bg-rose-50 text-rose-700 border border-rose-200 font-extrabold text-sm">🐢 천천히</button>
+                </div>
+                <div class="flex gap-2">
+                  <input id="monster-input" type="text" autocomplete="off" autocapitalize="off" placeholder="철자를 입력하세요"
+                    class="flex-1 px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-rose-500 focus:outline-none text-center font-black text-lg" />
+                  <button type="button" data-action="monster-check" class="px-5 py-3 rounded-2xl bg-rose-500 text-white font-extrabold">공격!</button>
+                </div>
+                <div id="game-fb" class="text-sm font-extrabold min-h-[24px]"></div>
+              </div>
+            `;
+          }
+        } else if (gMode === 'oral') {
+          if (oralWords.length === 0) {
+            oralWords = [...words].sort(() => Math.random() - 0.5).slice(0, 5);
+            oralIdx = 0;
+            oralLives = 3;
+          }
+          const curWord = oralWords[oralIdx];
+          arena.innerHTML = `
+            <div class="space-y-5 text-center max-w-md mx-auto">
+              <div class="flex justify-between items-center text-sm font-extrabold">
+                <span class="text-rose-500 text-lg">${'❤️'.repeat(oralLives)}${'🤍'.repeat(3 - oralLives)}</span>
+                <span class="text-slate-500">Stage ${gStage + 1} · ${oralIdx + 1} / 5 단어</span>
+              </div>
+              <div class="p-6 rounded-3xl bg-rose-50/70 border border-rose-200 space-y-2">
+                <div class="text-xs font-bold text-rose-500">부모님이 단어를 불러주세요 (바인이에게 화면 숨기기!)</div>
+                <div class="text-3xl font-black text-slate-900 tracking-wide">${curWord}</div>
+                <button type="button" data-speak="${curWord}" data-rate="0.85" class="mt-2 px-4 py-2 rounded-xl bg-white border border-rose-200 text-rose-600 text-xs font-extrabold">🔊 원어민 발음</button>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" data-action="oral-pass" class="py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold">⭕ 정답!</button>
+                <button type="button" data-action="oral-fail" class="py-3.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-extrabold">❌ 오답 (♥ -1)</button>
+              </div>
+            </div>
           `;
         }
       }
 
+      // ==========================================
+      // 7. Single Global Event Delegation (Reliable on iPad & Desktop)
+      // ==========================================
       document.addEventListener('click', function (e) {
-        const target = e.target.closest('button, .stage-card');
-        if (!target) return;
+        const btn = e.target.closest('button');
+        if (!btn) return;
 
-        if (target.dataset.tab) {
-          currentTab = target.dataset.tab;
-          document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === currentTab));
-          document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === `panel-${currentTab}`));
+        // 1) Main Tabs
+        if (btn.dataset.tab) {
+          stopTimedQuiz();
+          currentTab = btn.dataset.tab;
+          ['hw', 'game', 'hub'].forEach(t => {
+            document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== currentTab);
+          });
+          document.querySelectorAll('.tab-btn').forEach(b => {
+            const act = b.dataset.tab === currentTab;
+            b.className = act
+              ? 'tab-btn py-3 px-2 sm:px-4 rounded-2xl font-extrabold text-xs sm:text-base transition flex items-center justify-center gap-1.5 bg-sky-600 text-white shadow-xs'
+              : 'tab-btn py-3 px-2 sm:px-4 rounded-2xl font-extrabold text-xs sm:text-base transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-slate-50';
+          });
           return;
         }
 
-        if (target.dataset.date) {
-          state.selectedDate = target.dataset.date;
+        // 2) Treasure Chest Toggle
+        if (btn.dataset.action === 'toggle-chest') {
+          chestOpen = !chestOpen;
+          document.getElementById('treasure-chest-body').classList.toggle('hidden', !chestOpen);
+          document.getElementById('chest-arrow').textContent = chestOpen ? '접기 ▲' : '펼치기 ▼';
+          return;
+        }
+
+        // 3) Date Selection & Jump Today
+        if (btn.dataset.date) {
+          state.selectedDate = btn.dataset.date;
           saveState();
           renderAll();
           return;
         }
-
-        if (target.dataset.mode) {
-          state.modeOverride = target.dataset.mode;
+        if (btn.dataset.action === 'jump-today') {
+          state.selectedDate = getInitialDateStr();
           saveState();
           renderAll();
-          toast('모드가 변경되었습니다.');
+          showToast('오늘 날짜로 이동했어요!');
           return;
         }
 
-        if (target.id === 'resetDayBtn') {
+        // 4) Mode Switcher & Reset Day
+        if (btn.dataset.mode) {
+          state.modeOverride = btn.dataset.mode;
+          saveState();
+          renderAll();
+          showToast('모드가 변경되었어요!');
+          return;
+        }
+        if (btn.dataset.action === 'reset-day') {
           state.days[state.selectedDate] = {};
           saveState();
           renderAll();
-          toast('오늘 체크를 초기화했습니다.');
+          showToast('오늘 체크를 초기화했어요.');
           return;
         }
 
-        if (target.dataset.toggle) {
-          const id = target.dataset.toggle;
+        // 5) Toggle Daily Homework Task (+1 ⭐, and +1 💖 on 100% All-Clear)
+        if (btn.dataset.toggleTask) {
+          const id = btn.dataset.toggleTask;
+          const wasAllClear = isDayAllClear(state.selectedDate);
           state.days[state.selectedDate] = state.days[state.selectedDate] || {};
-          state.days[state.selectedDate][id] = !state.days[state.selectedDate][id];
+          const nextVal = !state.days[state.selectedDate][id];
+          state.days[state.selectedDate][id] = nextVal;
           saveState();
+
+          if (nextVal) {
+            spawnFloatReward('+1 ⭐', e.clientX, e.clientY, 'text-amber-500');
+          }
+          const nowAllClear = isDayAllClear(state.selectedDate);
+          if (!wasAllClear && nowAllClear) {
+            launchConfetti();
+            setTimeout(() => spawnFloatReward('+1 💖 올클리어!', window.innerWidth / 2, window.innerHeight * 0.35, 'text-rose-500'), 200);
+            showToast('🎉 오늘 숙제 100% 완료! 보너스 하트 💖 획득!');
+          }
           renderAll();
           return;
         }
 
-        if (target.id === 'savePeBtn') {
-          const val = document.getElementById('peInput')?.value || '';
+        // 6) Save PE Jump Rope Record
+        if (btn.dataset.action === 'save-pe') {
+          const inp = document.getElementById('pe-input');
+          const val = inp ? inp.value.trim() : '';
           state.pe[state.selectedDate] = val;
           saveState();
-          toast(`줄넘기 ${val}개 저장!`);
+          renderAll();
+          showToast(val ? `🏆 줄넘기 ${val}개 기록 저장!` : '줄넘기 기록이 비워졌어요.');
           return;
         }
 
-        if (target.dataset.jumpGame) {
-          currentTab = 'game';
-          document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 'game'));
-          document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-game'));
+        // 7) Jump to Spelling Game Tab
+        if (btn.dataset.action === 'jump-game') {
+          document.querySelector('.tab-btn[data-tab="game"]').click();
           return;
         }
 
-        if (target.dataset.wk) {
-          const [wIdx, key] = target.dataset.wk.split(':');
+        // 8) Toggle Weekly Mission (+2 ⭐)
+        if (btn.dataset.weekly) {
+          const [wIdx, key] = btn.dataset.weekly.split(':');
           state.weekly[wIdx] = state.weekly[wIdx] || {};
-          state.weekly[wIdx][key] = !state.weekly[wIdx][key];
+          const nextVal = !state.weekly[wIdx][key];
+          state.weekly[wIdx][key] = nextVal;
           saveState();
+          if (nextVal) {
+            spawnFloatReward('+2 ⭐', e.clientX, e.clientY, 'text-amber-500');
+            showToast('주간 미션 완료! ⭐ +2 별 획득!');
+          }
           renderAll();
           return;
         }
 
-        if (target.dataset.gmode) {
-          currentGameMode = target.dataset.gmode;
+        // 9) Game Mode & Stage Selection
+        if (btn.dataset.gmode) {
+          stopTimedQuiz();
+          gMode = btn.dataset.gmode;
+          oralWords = [];
+          renderGameUI();
+          return;
+        }
+        if (btn.dataset.stage !== undefined) {
+          gStage = Number(btn.dataset.stage);
+          gIdx = 0;
+          blockTiles = [];
           blockPicked = [];
-          oralTarget = '';
-          renderGame();
+          oralWords = [];
+          renderGameUI();
           return;
         }
 
-        if (target.dataset.stage) {
-          currentStage = Number(target.dataset.stage);
-          gameIdx = 0;
+        // 10) TTS Speak
+        if (btn.dataset.speak) {
+          speakWord(btn.dataset.speak, parseFloat(btn.dataset.rate) || 0.9);
+          return;
+        }
+
+        // 11) Block Puzzle Interactions
+        if (btn.dataset.pick !== undefined) {
+          const idx = Number(btn.dataset.pick);
+          if (!blockTiles[idx].used) {
+            blockTiles[idx].used = true;
+            blockPicked.push(blockTiles[idx]);
+            renderGameUI();
+          }
+          return;
+        }
+        if (btn.dataset.unpick !== undefined) {
+          const idx = Number(btn.dataset.unpick);
+          const removed = blockPicked.splice(idx, 1)[0];
+          if (removed) removed.used = false;
+          renderGameUI();
+          return;
+        }
+        if (btn.dataset.action === 'block-clear') {
+          blockTiles.forEach(t => (t.used = false));
           blockPicked = [];
-          oralTarget = '';
-          renderAll();
+          renderGameUI();
           return;
         }
-
-        if (target.id === 'speakBtn' || target.id === 'speakOralBtn') {
+        if (btn.dataset.action === 'block-check') {
           const words = getStageWords();
-          const word = target.id === 'speakOralBtn' ? oralTarget : words[gameIdx % words.length];
-          speakWord(word);
-          return;
-        }
-
-        if (target.dataset.tile) {
-          const words = getStageWords();
-          const word = words[gameIdx % words.length];
-          blockPicked.push(target.dataset.tile);
-          const attempt = blockPicked.join('');
-          if (attempt === word) {
-            toast(`정답! ${word}`);
-            gameIdx++;
+          const word = words[gIdx % words.length];
+          const attempt = blockPicked.map(t => t.ch).join('');
+          const fb = document.getElementById('game-fb');
+          if (attempt.toLowerCase() === word.toLowerCase()) {
+            showToast(`🎉 정답! ${word}`);
+            gIdx++;
+            blockTiles = [];
             blockPicked = [];
-            renderGame();
-          } else if (attempt.length >= word.length) {
+            if (gIdx >= words.length) {
+              gIdx = 0;
+              state.stageCleared[gStage] = true;
+              awardGameBonus(`Stage ${gStage + 1} 클리어!`, e.clientX, e.clientY);
+            } else {
+              renderGameUI();
+            }
+          } else {
             if (!state.wrongWords.includes(word)) state.wrongWords.push(word);
             saveState();
-            blockPicked = [];
-            renderGame();
-            const fb = document.getElementById('gameFeedback');
-            if (fb) fb.textContent = `다시 도전! 정답: ${word}`;
-          } else {
-            renderGame();
+            if (fb) fb.innerHTML = `<span class="text-rose-500">아쉬워요! 정답은 "${word}" (👾 오답 몬스터 등록)</span>`;
           }
           return;
         }
 
-        if (target.id === 'clearTilesBtn') {
-          blockPicked = [];
-          renderGame();
-          return;
-        }
-
-        if (target.id === 'checkTypingBtn') {
+        // 12) Typing Check
+        if (btn.dataset.action === 'typing-check') {
           const words = getStageWords();
-          const word = words[gameIdx % words.length];
-          const val = (document.getElementById('typingInput')?.value || '').trim().toLowerCase();
-          if (val === word.toLowerCase()) {
-            toast(`정답! ${word}`);
-            gameIdx++;
-            renderGame();
+          const word = words[gIdx % words.length];
+          const val = (document.getElementById('typing-input')?.value || '').trim();
+          const fb = document.getElementById('game-fb');
+          if (val.toLowerCase() === word.toLowerCase()) {
+            showToast(`🎉 정답! ${word}`);
+            gIdx++;
+            if (gIdx >= words.length) {
+              gIdx = 0;
+              state.stageCleared[gStage] = true;
+              awardGameBonus(`Stage ${gStage + 1} 보스전 클리어!`, e.clientX, e.clientY);
+            } else {
+              renderGameUI();
+            }
           } else {
             if (!state.wrongWords.includes(word)) state.wrongWords.push(word);
             saveState();
-            document.getElementById('wrongBankCount').textContent = `오답 몬스터: ${state.wrongWords.length}개`;
-            const fb = document.getElementById('gameFeedback');
-            if (fb) fb.textContent = `오답 몬스터 등록! 정답: ${word}`;
+            if (fb) fb.innerHTML = `<span class="text-rose-500">정답은 "${word}" 입니다! (👾 오답 몬스터 등록)</span>`;
           }
           return;
         }
 
-        if (target.id === 'checkTrapBtn') {
-          const item = TRAP_WORDS[timedIdx % TRAP_WORDS.length];
-          const val = (document.getElementById('trapInput')?.value || '').trim().toLowerCase();
-          if (val === item.a.toLowerCase()) {
+        // 13) Timed Quiz
+        if (btn.dataset.action === 'timed-start') {
+          timedActive = true;
+          timedLeft = 60;
+          timedScore = 0;
+          timedIdx = 0;
+          renderGameUI();
+          timedInterval = setInterval(() => {
+            timedLeft--;
+            const el = document.getElementById('timed-left');
+            if (el) el.textContent = timedLeft;
+            if (timedLeft <= 0) {
+              stopTimedQuiz();
+              showToast(`⏱️ 종료! 최종 점수: ${timedScore}점`);
+              renderGameUI();
+            }
+          }, 1000);
+          return;
+        }
+        if (btn.dataset.action === 'timed-check') {
+          const qObj = TRAP_QUIZ[timedIdx % TRAP_QUIZ.length];
+          const val = (document.getElementById('timed-input')?.value || '').trim().toLowerCase();
+          if (val === qObj.a.toLowerCase()) {
             timedScore += 10;
             timedIdx++;
-            toast('정답! +10점');
-            renderGame();
+            showToast('⭕ 정답! +10점');
+            renderGameUI();
           } else {
-            const fb = document.getElementById('gameFeedback');
-            if (fb) fb.textContent = `힌트: ${item.a}`;
+            const fb = document.getElementById('game-fb');
+            if (fb) fb.innerHTML = `<span class="text-rose-500">힌트: ${qObj.a}</span>`;
           }
           return;
         }
 
-        if (target.id === 'oralPassBtn') {
-          state.days[state.selectedDate] = state.days[state.selectedDate] || {};
-          state.days[state.selectedDate].spell = true;
-          oralLives = 3;
-          oralTarget = '';
+        // 14) Monster Review Check
+        if (btn.dataset.action === 'monster-check') {
+          const target = state.wrongWords[0];
+          const val = (document.getElementById('monster-input')?.value || '').trim().toLowerCase();
+          if (target && val === target.toLowerCase()) {
+            state.wrongWords.shift();
+            saveState();
+            spawnFloatReward('👾 물리침!', e.clientX, e.clientY, 'text-emerald-600');
+            showToast(`🎉 "${target}" 몬스터를 물리쳤어요!`);
+            renderAll();
+          } else {
+            const fb = document.getElementById('game-fb');
+            if (fb) fb.innerHTML = `<span class="text-rose-500">다시 도전! 정답: ${target}</span>`;
+          }
+          return;
+        }
+
+        // 15) Parent-Led Oral Survival
+        if (btn.dataset.action === 'oral-pass') {
+          oralIdx++;
+          if (oralIdx >= oralWords.length) {
+            oralWords = [];
+            awardGameBonus('🏅 3목숨 구두 서바이벌 통과!', e.clientX, e.clientY);
+          } else {
+            renderGameUI();
+          }
+          return;
+        }
+        if (btn.dataset.action === 'oral-fail') {
+          const curWord = oralWords[oralIdx];
+          if (curWord && !state.wrongWords.includes(curWord)) state.wrongWords.push(curWord);
+          oralLives--;
           saveState();
-          renderAll();
-          toast('구두 서바이벌 통과! Spelling 체크 완료');
-          return;
-        }
-
-        if (target.id === 'oralFailBtn') {
-          oralLives = Math.max(0, oralLives - 1);
-          if (oralLives === 0) {
-            toast('목숨 소진! 다시 도전해 봐요.');
-            oralLives = 3;
+          if (oralLives <= 0) {
+            oralWords = [];
+            showToast('목숨이 다 떨어졌어요! 다시 도전해 볼까요?');
+          } else {
+            oralIdx++;
+            if (oralIdx >= oralWords.length) {
+              oralWords = [];
+              awardGameBonus('🏅 3목숨 구두 서바이벌 통과!', e.clientX, e.clientY);
+              return;
+            }
           }
-          renderGame();
+          renderAll();
         }
       });
 
+      // Support Enter key in typing / timed / monster inputs
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        if (e.target.id === 'typing-input') document.querySelector('[data-action="typing-check"]')?.click();
+        if (e.target.id === 'timed-input') document.querySelector('[data-action="timed-check"]')?.click();
+        if (e.target.id === 'monster-input') document.querySelector('[data-action="monster-check"]')?.click();
+      });
+
+      // Initial Render
       renderAll();
     })();
   </script>
