@@ -163,7 +163,7 @@
     </section>
 
     <!-- 3. SUMMARY DASHBOARD STATS -->
-    <section aria-label="요약 대시보드" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+    <section aria-label="요약 대시보드" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
       <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-100 shadow-sm">
         <div class="text-xs font-bold text-slate-400">오늘 달성률</div>
         <div id="stat-today-pct" class="text-2xl font-black text-sky-600 mt-1">0%</div>
@@ -179,13 +179,20 @@
         </div>
       </div>
       <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-100 shadow-sm">
+        <div class="text-xs font-bold text-slate-400">🎤 Speech Meet 매일</div>
+        <div id="stat-speech" class="text-2xl font-black text-rose-500 mt-1">0 / 30일</div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full mt-2.5 overflow-hidden">
+          <div id="stat-speech-bar" class="h-full bg-gradient-to-r from-rose-400 to-pink-500 rounded-full transition-all duration-300" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-100 shadow-sm">
         <div class="text-xs font-bold text-slate-400">국어 독후감상문</div>
         <div id="stat-essay" class="text-2xl font-black text-emerald-600 mt-1">0 / 4편</div>
         <div class="w-full h-2.5 bg-slate-100 rounded-full mt-2.5 overflow-hidden">
           <div id="stat-essay-bar" class="h-full bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full transition-all duration-300" style="width:0%"></div>
         </div>
       </div>
-      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-100 shadow-sm">
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-100 shadow-sm col-span-2 sm:col-span-1">
         <div class="text-xs font-bold text-slate-400">국어 그림일기</div>
         <div id="stat-diary" class="text-2xl font-black text-amber-600 mt-1">0 / 4편</div>
         <div class="w-full h-2.5 bg-slate-100 rounded-full mt-2.5 overflow-hidden">
@@ -255,10 +262,9 @@
       <!-- Weekly Missions Section -->
       <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-100 shadow-sm space-y-4">
         <div>
-          <h3 class="text-lg font-black text-slate-900">🌟 주간 미션 (체크할 때마다 ⭐ +2)</h3>
+          <h3 class="text-lg font-black text-slate-900">🌟 국어 주간 미션 (체크할 때마다 ⭐ +2)</h3>
           <!-- Clear Guide Box -->
           <div class="mt-3 p-4 rounded-2xl bg-sky-50/70 border border-sky-100 text-xs sm:text-sm text-slate-700 space-y-1.5">
-            <p><b class="text-rose-600">🎤 Speech Meet (주 2회 이상):</b> 2월 대회 대비! 크고 또렷한 목소리로 말하고 눈맞춤(Eye contact)을 하며 연습해요.</p>
             <p><b class="text-emerald-700">📝 국어 독후감상문 (주 1회 / 총 4편):</b> 한 주 동안 읽은 책 중 가장 인상 깊었던 책을 골라 느낀 점과 생각을 글로 써요.</p>
             <p><b class="text-amber-700">🎨 국어 그림일기 (주 1회 / 총 4편):</b> 한 주 동안 가장 기억에 남는 일을 기존 그림일기 공책에 이어서 그림과 글로 표현해요.</p>
           </div>
@@ -445,6 +451,15 @@
           ],
           hasGame: true
         },
+        speech: {
+          id: 'speech', cat: 'Speech Meet', badge: '매일 연습', icon: '🎤',
+          title: 'Speech Meet 2월 대회 대비 매일 발표 연습',
+          steps: [
+            '① 2월 Speech Meet 대회를 위해 매일 큰 목소리와 또박또박한 발음으로 대본을 연습해요.',
+            '② 거울이나 부모님을 보며 자연스러운 아이컨택(눈맞춤)으로 발표하고 아래 자가 평가를 체크해 봐요.'
+          ],
+          isSpeech: true
+        },
         write_en: {
           id: 'write_en', cat: 'Writing', badge: '매일 1쪽', icon: '✍️',
           title: 'One paragraph 창의적 글쓰기',
@@ -501,8 +516,8 @@
         }
       };
 
-      const WEEKDAY_IDS = ['bible', 'read_en', 'raz', 'spell', 'write_en', 'math', 'ko_act', 'ko_read', 'pe', 'happy'];
-      const WEEKEND_IDS = ['read_en', 'raz', 'ko_read', 'pe', 'happy'];
+      const WEEKDAY_IDS = ['bible', 'read_en', 'raz', 'spell', 'speech', 'write_en', 'math', 'ko_act', 'ko_read', 'pe', 'happy'];
+      const WEEKEND_IDS = ['read_en', 'raz', 'speech', 'ko_read', 'pe', 'happy'];
 
       const WEEKS = [
         { idx: 0, label: '1주차 (12/19 ~ 12/25)' },
@@ -587,11 +602,13 @@
               modeOverride: parsed.modeOverride || 'auto',
               days: parsed.days || {},
               pe: parsed.pe || {},
+              speechEval: parsed.speechEval || {},
+              oralPassed: parsed.oralPassed || {},
               weekly: parsed.weekly || {
-                0: { speech1: false, speech2: false, essay: false, diary: false },
-                1: { speech1: false, speech2: false, essay: false, diary: false },
-                2: { speech1: false, speech2: false, essay: false, diary: false },
-                3: { speech1: false, speech2: false, essay: false, diary: false }
+                0: { essay: false, diary: false },
+                1: { essay: false, diary: false },
+                2: { essay: false, diary: false },
+                3: { essay: false, diary: false }
               },
               wrongWords: Array.isArray(parsed.wrongWords) ? parsed.wrongWords : [],
               gameBonusStars: Number(parsed.gameBonusStars) || 0,
@@ -604,11 +621,13 @@
           modeOverride: 'auto',
           days: {},
           pe: {},
+          speechEval: {},
+          oralPassed: {},
           weekly: {
-            0: { speech1: false, speech2: false, essay: false, diary: false },
-            1: { speech1: false, speech2: false, essay: false, diary: false },
-            2: { speech1: false, speech2: false, essay: false, diary: false },
-            3: { speech1: false, speech2: false, essay: false, diary: false }
+            0: { essay: false, diary: false },
+            1: { essay: false, diary: false },
+            2: { essay: false, diary: false },
+            3: { essay: false, diary: false }
           },
           wrongWords: [],
           gameBonusStars: 0,
@@ -770,7 +789,7 @@
         let weeklyStars = 0;
         WEEKS.forEach(w => {
           const ws = state.weekly[w.idx] || {};
-          ['speech1', 'speech2', 'essay', 'diary'].forEach(k => {
+          ['essay', 'diary'].forEach(k => {
             if (ws[k]) weeklyStars += 2;
           });
         });
@@ -842,10 +861,18 @@
         document.getElementById('stat-today-bar').style.width = `${pctToday}%`;
 
         let mathDone = 0;
-        Object.values(state.days).forEach(d => { if (d && d.math) mathDone++; });
+        let speechDone = 0;
+        Object.values(state.days).forEach(d => {
+          if (d && d.math) mathDone++;
+          if (d && d.speech) speechDone++;
+        });
         const mathClamped = Math.min(8, mathDone);
         document.getElementById('stat-math').textContent = `${mathClamped} / 8회`;
         document.getElementById('stat-math-bar').style.width = `${(mathClamped / 8) * 100}%`;
+
+        const speechClamped = Math.min(30, speechDone);
+        document.getElementById('stat-speech').textContent = `${speechClamped} / 30일`;
+        document.getElementById('stat-speech-bar').style.width = `${(speechClamped / 30) * 100}%`;
 
         let essayDone = 0, diaryDone = 0;
         WEEKS.forEach(w => {
@@ -888,10 +915,10 @@
         const modeBadge = document.getElementById('mode-badge');
         if (effMode === 'weekend') {
           modeBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800';
-          modeBadge.textContent = '🌿 주말 쉬어가기 모드 (5가지)';
+          modeBadge.textContent = '🌿 주말 쉬어가기 모드 (6가지)';
         } else {
           modeBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-800';
-          modeBadge.textContent = '⚡ 평일 집중 모드 (10가지)';
+          modeBadge.textContent = '⚡ 평일 집중 모드 (11가지)';
         }
 
         document.querySelectorAll('.mode-btn').forEach(btn => {
@@ -910,6 +937,8 @@
         document.getElementById('daily-count-label').textContent = `${doneToday} / ${ids.length} 완료`;
         const bestPE = Object.values(state.pe).reduce((max, v) => Math.max(max, parseInt(v, 10) || 0), 0);
         const todayPE = state.pe[state.selectedDate] || '';
+        const todaySpeechEval = state.speechEval[state.selectedDate] || { voice: false, eye: false };
+        const isOralPassedToday = Boolean(state.oralPassed[state.selectedDate]);
 
         document.getElementById('mission-list').innerHTML = ids.map(id => {
           const m = MISSIONS_DB[id];
@@ -918,8 +947,15 @@
             `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-xl bg-white hover:bg-sky-50 text-sky-700 border border-sky-200 text-xs font-extrabold transition">${l.label}</a>`
           ).join('');
           const gameBtnHtml = m.hasGame
-            ? `<button type="button" data-action="jump-game" class="inline-flex items-center px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-amber-950 text-xs font-extrabold transition">🎮 게임하러 가기</button>`
+            ? `<button type="button" data-action="jump-game" class="inline-flex items-center px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-amber-950 text-xs font-extrabold transition">🎮 게임하러 가기</button>${isOralPassedToday ? '<span class="inline-flex items-center px-2.5 py-1 rounded-xl bg-rose-100 text-rose-700 text-xs font-extrabold">🏅 구두 통과</span>' : ''}`
             : '';
+          const speechHtml = m.isSpeech ? `
+            <div class="mt-3 flex flex-wrap items-center gap-2 bg-rose-50/70 border border-rose-200/70 rounded-2xl p-2.5 w-fit">
+              <span class="text-xs font-extrabold text-rose-800">✨ 오늘의 자가 평가:</span>
+              <button type="button" data-speech-eval="voice" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${todaySpeechEval.voice ? 'bg-rose-500 text-white border-rose-500' : 'bg-white text-rose-700 border-rose-200 hover:bg-rose-100'}">🔊 큰 목소리 ${todaySpeechEval.voice ? '✓' : ''}</button>
+              <button type="button" data-speech-eval="eye" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${todaySpeechEval.eye ? 'bg-rose-500 text-white border-rose-500' : 'bg-white text-rose-700 border-rose-200 hover:bg-rose-100'}">👀 눈맞춤 ${todaySpeechEval.eye ? '✓' : ''}</button>
+            </div>
+          ` : '';
           const peHtml = m.isPE ? `
             <div class="mt-3 flex flex-wrap items-center gap-2 bg-amber-50/80 border border-amber-200/70 rounded-2xl p-2.5 w-fit">
               <span class="text-xs font-extrabold text-amber-900">🏆 오늘 최고:</span>
@@ -947,26 +983,20 @@
                   <div class="text-[11px] font-extrabold text-sky-600 uppercase">어떻게 할까?</div>
                   ${m.steps.map(s => `<p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${s}</p>`).join('')}
                 </div>
-                ${(linksHtml || gameBtnHtml) ? `<div class="flex flex-wrap gap-2 mt-3">${linksHtml}${gameBtnHtml}</div>` : ''}
+                ${(linksHtml || gameBtnHtml) ? `<div class="flex flex-wrap items-center gap-2 mt-3">${linksHtml}${gameBtnHtml}</div>` : ''}
+                ${speechHtml}
                 ${peHtml}
               </div>
             </div>
           `;
         }).join('');
 
-        // Weekly Missions
+        // Weekly Missions (Korean only: Essay & Picture Diary)
         document.getElementById('weekly-grid').innerHTML = WEEKS.map(w => {
           const ws = state.weekly[w.idx] || {};
           return `
             <div class="rounded-2xl border border-slate-200/80 bg-slate-50/50 p-4 space-y-2.5">
               <div class="font-black text-sm text-slate-800">${w.label}</div>
-              <div class="flex items-center justify-between text-xs sm:text-sm py-1.5 border-t border-slate-200/60">
-                <span class="font-bold text-slate-700">🎤 Speech Meet (주 2회)</span>
-                <div class="flex gap-1.5">
-                  <button type="button" data-weekly="${w.idx}:speech1" class="px-3 py-1.5 rounded-xl font-extrabold text-xs border transition ${ws.speech1 ? 'bg-rose-500 text-white border-rose-500' : 'bg-white text-slate-600 border-slate-200 hover:bg-rose-50'}">1회 ${ws.speech1 ? '✓' : ''}</button>
-                  <button type="button" data-weekly="${w.idx}:speech2" class="px-3 py-1.5 rounded-xl font-extrabold text-xs border transition ${ws.speech2 ? 'bg-rose-500 text-white border-rose-500' : 'bg-white text-slate-600 border-slate-200 hover:bg-rose-50'}">2회 ${ws.speech2 ? '✓' : ''}</button>
-                </div>
-              </div>
               <div class="flex items-center justify-between text-xs sm:text-sm py-1.5 border-t border-slate-200/60">
                 <span class="font-bold text-slate-700">📝 국어 독후감상문</span>
                 <button type="button" data-weekly="${w.idx}:essay" class="px-3 py-1.5 rounded-xl font-extrabold text-xs border transition ${ws.essay ? 'bg-emerald-500 text-white border-emerald-500' : 'bg-white text-slate-600 border-slate-200 hover:bg-emerald-50'}">${ws.essay ? '완료 ✓ (+2⭐)' : '체크하기'}</button>
@@ -1005,11 +1035,11 @@
         }
         timedActive = false;
       }
-
-      function awardGameBonus(reasonMsg, x, y) {
+      function awardGameBonus(reasonMsg, x, y, isOral = false) {
         state.gameBonusStars = (state.gameBonusStars || 0) + 3;
         state.days[state.selectedDate] = state.days[state.selectedDate] || {};
         state.days[state.selectedDate].spell = true;
+        if (isOral) state.oralPassed[state.selectedDate] = true;
         saveState();
         launchConfetti();
         spawnFloatReward('+3 ⭐', x, y, 'text-amber-500');
@@ -1280,6 +1310,16 @@
           return;
         }
 
+        // 6-b) Speech Meet Self-Evaluation Toggle
+        if (btn.dataset.speechEval) {
+          const key = btn.dataset.speechEval;
+          state.speechEval[state.selectedDate] = state.speechEval[state.selectedDate] || { voice: false, eye: false };
+          state.speechEval[state.selectedDate][key] = !state.speechEval[state.selectedDate][key];
+          saveState();
+          renderAll();
+          return;
+        }
+
         // 7) Jump to Spelling Game Tab
         if (btn.dataset.action === 'jump-game') {
           document.querySelector('.tab-btn[data-tab="game"]').click();
@@ -1453,7 +1493,7 @@
           oralIdx++;
           if (oralIdx >= oralWords.length) {
             oralWords = [];
-            awardGameBonus('🏅 3목숨 구두 서바이벌 통과!', e.clientX, e.clientY);
+            awardGameBonus('🏅 3목숨 구두 서바이벌 통과!', e.clientX, e.clientY, true);
           } else {
             renderGameUI();
           }
@@ -1471,7 +1511,7 @@
             oralIdx++;
             if (oralIdx >= oralWords.length) {
               oralWords = [];
-              awardGameBonus('🏅 3목숨 구두 서바이벌 통과!', e.clientX, e.clientY);
+              awardGameBonus('🏅 3목숨 구두 서바이벌 통과!', e.clientX, e.clientY, true);
               return;
             }
           }
